@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLang } from "@/lib/lang-context";
 import { phones, landline, telLink, whatsappLink, mapsLink } from "@/lib/contact";
+import { social } from "@/lib/site";
 
 export default function Footer() {
   const { t, lang } = useLang();
@@ -84,6 +85,20 @@ export default function Footer() {
           >
             📍 {lang === "ar" ? "موقع المصنع على الخريطة" : "Factory location on map"}
           </a>
+          {(social.facebook || social.instagram) && (
+            <div className="flex gap-4 mt-3 text-sm">
+              {social.facebook && (
+                <a href={social.facebook} target="_blank" rel="noopener noreferrer me" className="text-mist hover:text-white transition-colors">
+                  Facebook
+                </a>
+              )}
+              {social.instagram && (
+                <a href={social.instagram} target="_blank" rel="noopener noreferrer me" className="text-mist hover:text-white transition-colors">
+                  Instagram
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </div>
       <div className="relative z-10 border-t border-white/10 py-5 text-center text-xs text-mist">

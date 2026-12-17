@@ -33,6 +33,7 @@ export function pageMetadata({
       description,
       url,
       images: [image]
-    }
+    },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [image] }
   };
 }

@@ -9,8 +9,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import QuoteFloatButton from "@/components/QuoteFloatButton";
-import { SITE } from "@/lib/site";
-import { phones } from "@/lib/contact";
+import { SITE, sameAs } from "@/lib/site";
+import { phones, mapsLink, whatsappNumber } from "@/lib/contact";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -49,6 +49,9 @@ const orgJsonLd = {
   foundingDate: "2009",
   address: { "@type": "PostalAddress", addressLocality: "شبرا الخيمة", addressRegion: "القليوبية", addressCountry: "EG" },
   areaServed: "EG",
+  hasMap: mapsLink,
+  ...(sameAs.length ? { sameAs } : {}),
+  contactPoint: [{ "@type": "ContactPoint", telephone: "+" + whatsappNumber, contactType: "sales", areaServed: "EG", availableLanguage: ["ar", "en"] }],
   description: "تصنيع يونيفورم الأمن والطبي والمطاعم والفنادق والمصانع والشركات بتطريز لوجو الشركة"
 };
 
