@@ -1,0 +1,326 @@
+{
+  "name": "فرست كلاس - وكيل الصور 1: تجهيز للمراجعة",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "كل6ساعات",
+      "name": "كل 6 ساعات",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a0",
+              "name": "ANTHROPIC_KEY",
+              "value": "ضع_هنا_مفتاح_Anthropic",
+              "type": "string"
+            },
+            {
+              "id": "a1",
+              "name": "DRIVE_NEW_FOLDER",
+              "value": "ضع_هنا_ID_فولدر_صور_جديدة",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "DRIVE_DONE_FOLDER",
+              "value": "ضع_هنا_ID_فولدر_تمت_المعالجة",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "SHEET_ID",
+              "value": "ضع_هنا_ID_الشيت",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "الإعدادات",
+      "name": "الإعدادات",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://www.googleapis.com/drive/v3/files?pageSize=5&fields=files(id,name,mimeType)&q={{ encodeURIComponent(\"'\" + $('الإعدادات').first().json.DRIVE_NEW_FOLDER + \"' in parents and trashed=false and mimeType='image/jpeg'\") }}",
+        "options": {},
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDriveOAuth2Api"
+      },
+      "id": "قايمةصورجديدة",
+      "name": "قايمة صور جديدة",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const files = $input.first().json.files || [];\nreturn files.map(f => ({ json: { fileId: f.id, fileName: f.name } }));"
+      },
+      "id": "تقسيمالملفات",
+      "name": "تقسيم الملفات",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://www.googleapis.com/drive/v3/files/{{ $json.fileId }}?alt=media",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        },
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDriveOAuth2Api"
+      },
+      "id": "تنزيلالصورة",
+      "name": "تنزيل الصورة",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const buf = await this.helpers.getBinaryDataBuffer($itemIndex, 'data');\nconst b64 = buf.toString('base64');\nconst prompt = \"أنت محرر كتالوج لمصنع يونيفورم مصري (فرست كلاس). شوف الصورة واكتب JSON فقط بدون أي كلام تاني بالشكل ده:\\n{\\\"section\\\":\\\"<slug واحد من القايمة>\\\",\\\"name_ar\\\":\\\"اسم المنتج\\\",\\\"name_en\\\":\\\"Product name\\\",\\\"desc_ar\\\":\\\"جملتين بالمصري عن اللي ظاهر فعلاً في الصورة\\\",\\\"caption\\\":\\\"بوست قصير بالمصري لفيسبوك وانستجرام، سطرين تلاتة + 3 هاشتاجات\\\",\\\"flags\\\":[]}\\n\\nقواعد صارمة:\\n- وصف اللي ظاهر في الصورة بس (النوع، الشكل، اللون، التطريز). ممنوع تذكر خامة أو مقاس أو سعر أو كمية أو اسم عميل مش واضح في الصورة.\\n- flags: ضيف من القايمة دي فقط لو ينطبق: لوجو عميل ظاهر، وجوه ظاهرة، جودة ضعيفة، مش متأكد من القسم، صورة مش يونيفورم.\\n- لو مش متأكد من القسم اختار الأقرب وضيف flag مش متأكد من القسم.\\n\\nالأقسام المتاحة:\\n- security: يونيفورم الأمن\\n- medical: يونيفورم طبي\\n- doctors: يونيفورم أطباء\\n- nursing: يونيفورم تمريض\\n- restaurant: يونيفورم مطاعم\\n- cafe: يونيفورم كافيهات\\n- hotel: يونيفورم فنادق\\n- corporate: يونيفورم شركات\\n- factory: يونيفورم مصانع\\n- construction: يونيفورم مقاولات\\n- petroleum: يونيفورم بترول\\n- cleaning: يونيفورم نظافة\\n- school: يونيفورم مدارس\\n- chef: ملابس شيف\\n- hi-vis: سترات عالية الوضوح\\n- safety: ملابس السلامة\\n- coveralls: أفرول\\n- polo: بولو شيرت\\n- tshirts: تي شيرت\\n- jackets: جاكيتات\\n- pants: بنطلونات\\n- shirts: قمصان\\n- bib-apron: مرايل\\n- waist-apron: ايبرون\\n- custom: يونيفورم حسب الطلب\\n- accessories: إكسسوارات\";\nreturn { json: { body: {\n  model: 'claude-sonnet-5-5', max_tokens: 1000,\n  messages: [{ role: 'user', content: [\n    { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: b64 } },\n    { type: 'text', text: prompt } ] }]\n} } };"
+      },
+      "id": "تجهيزطلبClaude",
+      "name": "تجهيز طلب Claude",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $('الإعدادات').first().json.ANTHROPIC_KEY }}"
+            },
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}"
+      },
+      "id": "Claudeيوصفالصورة",
+      "name": "Claude يوصف الصورة",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const f = $('تقسيم الملفات').item.json;\nconst valid = [\"security\", \"medical\", \"doctors\", \"nursing\", \"restaurant\", \"cafe\", \"hotel\", \"corporate\", \"factory\", \"construction\", \"petroleum\", \"cleaning\", \"school\", \"chef\", \"hi-vis\", \"safety\", \"coveralls\", \"polo\", \"tshirts\", \"jackets\", \"pants\", \"shirts\", \"bib-apron\", \"waist-apron\", \"custom\", \"accessories\"];\nlet r = {};\ntry { r = JSON.parse(($json.content[0].text.match(/\\{[\\s\\S]*\\}/) || ['{}'])[0]); } catch (e) { r = { flags: ['فشل قراءة رد الـ AI'] }; }\nconst flags = Array.isArray(r.flags) ? r.flags.slice() : [];\nlet section = valid.includes(r.section) ? r.section : '';\nif (!section) flags.push('اختار القسم بإيدك');\nconst cfg = $('الإعدادات').first().json;\nconst caption = (r.caption || '') + '\\n\\n📲 اطلب عرض سعر على واتساب: https://wa.me/201092218301';\nreturn { json: { fileId: f.fileId, row: [new Date().toISOString(), f.fileId, f.fileName, section, r.name_ar || '', r.desc_ar || '', caption, flags.join(' | '), 'pending', '', '', ''] } };"
+      },
+      "id": "بناءصفالمراجعة",
+      "name": "بناء صف المراجعة",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $('الإعدادات').first().json.SHEET_ID }}/values/Review!A:L:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS",
+        "options": {},
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ values: [$json.row] }) }}"
+      },
+      "id": "إضافةالصففيشيتالمراجعة",
+      "name": "إضافة الصف في شيت المراجعة",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1920,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://www.googleapis.com/drive/v3/files/{{ $('بناء صف المراجعة').item.json.fileId }}?addParents={{ $('الإعدادات').first().json.DRIVE_DONE_FOLDER }}&removeParents={{ $('الإعدادات').first().json.DRIVE_NEW_FOLDER }}",
+        "options": {},
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDriveOAuth2Api"
+      },
+      "id": "نقلالصورةلفولدرالمعالجة",
+      "name": "نقل الصورة لفولدر المعالجة",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2160,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "كل 6 ساعات": {
+      "main": [
+        [
+          {
+            "node": "الإعدادات",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "الإعدادات": {
+      "main": [
+        [
+          {
+            "node": "قايمة صور جديدة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "قايمة صور جديدة": {
+      "main": [
+        [
+          {
+            "node": "تقسيم الملفات",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تقسيم الملفات": {
+      "main": [
+        [
+          {
+            "node": "تنزيل الصورة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تنزيل الصورة": {
+      "main": [
+        [
+          {
+            "node": "تجهيز طلب Claude",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تجهيز طلب Claude": {
+      "main": [
+        [
+          {
+            "node": "Claude يوصف الصورة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude يوصف الصورة": {
+      "main": [
+        [
+          {
+            "node": "بناء صف المراجعة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "بناء صف المراجعة": {
+      "main": [
+        [
+          {
+            "node": "إضافة الصف في شيت المراجعة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "إضافة الصف في شيت المراجعة": {
+      "main": [
+        [
+          {
+            "node": "نقل الصورة لفولدر المعالجة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}
