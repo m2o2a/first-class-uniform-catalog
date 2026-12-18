@@ -2,17 +2,26 @@
 
 import { motion } from "framer-motion";
 import { whatsappLink } from "@/lib/contact";
+import { usePathname } from "next/navigation";
 import { useLang } from "@/lib/lang-context";
+import { useFloatVisibility } from "@/lib/use-float-visibility";
 
 export default function WhatsAppFloat() {
   const { lang } = useLang();
+  const pathname = usePathname();
+  const visible = useFloatVisibility();
+  // On a product page the phone already carries the same actions inline, so the
+  // floating button is hidden on small screens instead of covering the description.
+  const hideOnMobile = pathname?.startsWith("/product/") ?? false;
   return (
     <a
       href={whatsappLink(lang === "ar" ? "مرحبًا، حابب أعرف أكتر عن منتجاتكم" : "Hi, I'd like to know more about your uniforms")}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="WhatsApp"
-      className="fixed bottom-5 end-5 z-50 flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] shadow-lg shadow-black/20 hover:scale-105 transition-transform"
+      className={`fixed bottom-5 end-5 z-40 ${hideOnMobile ? "hidden lg:flex" : "flex"} items-center justify-center w-14 h-14 rounded-full bg-[#25D366] shadow-lg shadow-black/20 hover:scale-105 transition-all duration-200 ${visible ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      aria-hidden={!visible}
+      tabIndex={visible ? 0 : -1}
     >
       <motion.span
         className="absolute inset-0 rounded-full bg-[#25D366]"

@@ -25,6 +25,20 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Mobile menu: lock page scroll while the overlay is open, and close it on navigation.
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
   const links = [
     { href: "/", label: t.nav.home },
     { href: "/sections", label: t.nav.sections },
@@ -130,10 +144,11 @@ export default function Header() {
 
       {open && (
         <motion.div
-          initial={{ height: 0, opacity: 0 }}
-          animate={{ height: "auto", opacity: 1 }}
-          exit={{ height: 0, opacity: 0 }}
-          className="lg:hidden border-t border-white/10 bg-ink px-5 py-4 flex flex-col gap-4 overflow-hidden"
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.18, ease: "easeOut" }}
+          className="lg:hidden fixed inset-x-0 top-16 bottom-0 z-[60] bg-ink border-t border-white/10 px-5 pt-4 pb-24 flex flex-col gap-4 overflow-y-auto overscroll-contain"
         >
           {links.map((l) => (
             <Link

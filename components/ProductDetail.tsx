@@ -34,7 +34,7 @@ export default function ProductDetail({ product, photoCount = 4 }: { product: Pr
         </motion.div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-5 sm:px-8 py-10 grid gap-8 lg:grid-cols-2">
+      <section className="mx-auto max-w-5xl px-5 sm:px-8 py-10 pb-20 sm:pb-10 grid gap-8 lg:grid-cols-2">
         <div>
           <div className="grid grid-cols-2 gap-3">
             {photos.map((_, i) => (
@@ -83,7 +83,7 @@ export default function ProductDetail({ product, photoCount = 4 }: { product: Pr
                   <p className="font-bold text-ink mb-2">{ar ? t.titleAr : t.titleEn}</p>
                   <table className="w-full text-sm border border-line">
                     <thead><tr>{(ar ? t.colsAr : t.colsEn).map((c) => <th key={c} className="bg-paper border border-line p-2">{c}</th>)}</tr></thead>
-                    <tbody>{t.rows.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} className="border border-line p-2 text-center">{c}</td>)}</tr>)}</tbody>
+                    <tbody>{t.rows.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} dir="ltr" className="border border-line p-2 text-center whitespace-nowrap">{c}</td>)}</tr>)}</tbody>
                   </table>
                 </div>
               );

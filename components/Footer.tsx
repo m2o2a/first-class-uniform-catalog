@@ -86,7 +86,7 @@ export default function Footer() {
           </a>
         </div>
       </div>
-      <div className="relative z-10 border-t border-white/10 py-5 text-center text-xs text-mist">
+      <div className="relative z-10 border-t border-white/10 pt-5 pb-24 sm:pb-5 text-center text-xs text-mist">
         © {new Date().getFullYear()} First Class For Uniform — {t.footer.rights}
       </div>
     </footer>
