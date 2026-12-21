@@ -314,7 +314,7 @@
     {
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "const p = $('اختيار أول صف موافَق عليه').first().json;\nconst path = $('حساب رقم الصورة الجديد').first().json.path;\nconst cfg = $('الإعدادات').first().json;\nreturn [{ json: { imageUrl: `https://raw.githubusercontent.com/${cfg.REPO}/main/${path}`, siteUrl: `${cfg.SITE}/sections/${p.section}`, caption: p.caption } }];"
+        "jsCode": "const p = $('اختيار أول صف موافَق عليه').first().json;\nconst path = $('حساب رقم الصورة الجديد').first().json.path;\nconst cfg = $('الإعدادات').first().json;\nreturn [{ json: { imageUrl: `${cfg.SITE}/branded?p=${encodeURIComponent(path.replace('public/', ''))}`, siteUrl: `${cfg.SITE}/sections/${p.section}`, caption: p.caption } }];"
       },
       "id": "روابطالنشر",
       "name": "روابط النشر",
