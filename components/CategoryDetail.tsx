@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { useLang } from "@/lib/lang-context";
 import { whatsappLink, telLink, phones } from "@/lib/contact";
 import { Category, categories } from "@/lib/categories";
 import type { CategoryDetail as Detail } from "@/lib/category-details";
 import WatermarkImage from "@/components/WatermarkImage";
+import Reveal from "@/components/Reveal";
 import { getStudioCaption } from "@/lib/studio-descriptions";
 import { SITE } from "@/lib/site";
 
@@ -30,58 +30,67 @@ export default function CategoryDetail({
   return (
     <>
       {/* Banner */}
-      <section className="relative h-[46vh] min-h-[320px] flex items-end bg-ink fabric-texture overflow-hidden">
-        <div className="pointer-events-none absolute -top-32 start-1/3 w-[50vw] h-[50vw] rounded-full bg-royal/25 blur-[120px]" />
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, ease: "easeOut" }}
-          className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 pb-10 w-full"
-        >
-          <p className="text-signal text-xs tracking-widest2 font-bold mb-2">
-            FIRST CLASS FOR UNIFORM
-          </p>
-          <h1 className="font-display font-bold text-white text-3xl sm:text-5xl leading-tight">{heading}</h1>
-          <p className="text-mist mt-2 max-w-lg">{desc}</p>
-          <Link
-            href={`/quote?model=${category.slug}`}
-            className="inline-flex items-center gap-2 mt-5 rounded-full bg-gold text-ink text-sm font-bold px-6 py-3 hover:opacity-90"
-          >
-            {lang === "ar" ? "احسب سعر " + name : "Get a quote for " + name}
-          </Link>
-        </motion.div>
+      <section className="relative py-14 sm:py-20 bg-ink fabric-texture overflow-hidden">
+        <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 w-full">
+          <div className="glass-navy rounded-3xl p-6 sm:p-9 max-w-3xl fc-hero-enter">
+            <span className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gold/10 px-3.5 py-1 text-[11px] tracking-widest2 font-bold text-goldLight mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-gold" aria-hidden />
+              FIRST CLASS FOR UNIFORM
+            </span>
+            <h1 className="font-display font-bold text-white text-3xl sm:text-5xl leading-tight">
+              {heading}
+            </h1>
+            <hr className="stitch-gold w-20 my-5" />
+            <p className="text-mist max-w-lg leading-7">{desc}</p>
+            <Link
+              href={`/quote?model=${category.slug}`}
+              className="fc-quote-btn inline-flex items-center gap-2 mt-6 rounded-full text-sm font-bold px-6 py-3"
+            >
+              <span>{lang === "ar" ? "احسب سعر " + name : "Get a quote for " + name}</span>
+              <span aria-hidden className="fc-arrow">{lang === "ar" ? "←" : "→"}</span>
+            </Link>
+          </div>
+        </div>
       </section>
 
       {detail && (
-        <section className="py-12 sm:py-16 bg-paper border-b border-line">
+        <section className="py-12 sm:py-16 fabric-paper border-b border-line">
           <div className="mx-auto max-w-7xl px-5 sm:px-8 grid lg:grid-cols-3 gap-8">
-            <div className="lg:col-span-2">
+            <Reveal className="lg:col-span-2">
               <p className="text-ink leading-8 text-base sm:text-lg">{detail.about}</p>
               <h2 className="font-display font-bold text-ink text-lg mt-8 mb-4">
                 {lang === "ar" ? `إيه اللي بيميّز ${name} عندنا؟` : `What makes our ${name} different?`}
               </h2>
               <ul className="grid sm:grid-cols-2 gap-3">
                 {detail.features.map((f) => (
-                  <li key={f} className="flex gap-3 rounded-xl bg-white border border-line p-4 text-sm text-ink">
-                    <span className="text-gold">✦</span>
-                    {f}
+                  <li key={f} className="glass-tile flex gap-3 rounded-xl p-4 text-sm text-ink">
+                    <span className="text-gold shrink-0">✦</span>
+                    <span>{f}</span>
                   </li>
                 ))}
               </ul>
-            </div>
-            <aside className="space-y-4">
-              <div className="rounded-2xl bg-ink text-white p-5">
-                <p className="text-gold text-xs font-bold mb-2">{lang === "ar" ? "الخامة اللي بننصح بيها" : "Recommended fabric"}</p>
-                <p className="text-sm leading-7">{detail.fabric}</p>
+            </Reveal>
+            <Reveal delayMs={100} className="space-y-4">
+              <div className="glass-navy rounded-2xl text-white p-5">
+                <p className="text-goldLight text-xs font-bold mb-2">
+                  {lang === "ar" ? "الخامة اللي بننصح بيها" : "Recommended fabric"}
+                </p>
+                <p className="text-sm text-mist leading-7">{detail.fabric}</p>
               </div>
               {detail.items.length > 0 && (
-                <div className="rounded-2xl bg-white border border-line p-5">
-                  <p className="text-steel text-xs font-bold mb-3">{lang === "ar" ? "أصناف مناسبة" : "Suitable products"}</p>
+                <div className="glass-tile rounded-2xl p-5">
+                  <p className="text-steel text-xs font-bold mb-3">
+                    {lang === "ar" ? "أصناف مناسبة" : "Suitable products"}
+                  </p>
                   <div className="flex flex-wrap gap-2">
                     {detail.items.map((s) => {
                       const c = categories.find((x) => x.slug === s);
                       return c ? (
-                        <Link key={s} href={`/sections/${s}`} className="rounded-full border border-royal text-royal text-xs font-semibold px-3 py-1.5 hover:bg-royal hover:text-white">
+                        <Link
+                          key={s}
+                          href={`/sections/${s}`}
+                          className="rounded-full border border-royal/40 bg-white text-royal text-xs font-semibold px-3 py-1.5 hover:bg-royal hover:text-white transition-colors"
+                        >
                           {lang === "ar" ? c.ar : c.en}
                         </Link>
                       ) : null;
@@ -90,7 +99,7 @@ export default function CategoryDetail({
                 </div>
               )}
               <ShareLink slug={category.slug} name={name} ar={lang === "ar"} />
-            </aside>
+            </Reveal>
           </div>
         </section>
       )}
@@ -100,11 +109,16 @@ export default function CategoryDetail({
       {/* Gallery */}
       <section className="py-14 sm:py-20 bg-white">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="font-display font-bold text-xl text-ink">{t.categoryPage.gallery}</h2>
+          <div className="flex items-center justify-between mb-6 pb-3 border-b border-dashed border-gold/45">
+            <h2 className="font-display font-bold text-xl sm:text-2xl text-ink">{t.categoryPage.gallery}</h2>
+            {photos.length > 0 && (
+              <span className="text-xs font-bold text-steel">
+                {lang === "ar" ? `${photos.length} موديل` : `${photos.length} items`}
+              </span>
+            )}
           </div>
           {photos.length > 0 ? (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
               {photos.map((src, i) => (
                 <WatermarkImage
                   key={src}
@@ -121,7 +135,7 @@ export default function CategoryDetail({
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-line bg-paper px-6 py-14 text-center flex flex-col items-center justify-center gap-4">
+            <div className="rounded-2xl border border-dashed border-gold/45 bg-paper px-6 py-14 text-center flex flex-col items-center justify-center gap-4">
               <span className="w-16 h-16 rounded-full bg-white border border-line flex items-center justify-center shadow-sm">
                 <Image src="/logo/logo-mark.png" alt="First Class For Uniform" width={40} height={40} />
               </span>
@@ -154,7 +168,7 @@ export default function CategoryDetail({
       </section>
 
       {/* CTA strip */}
-      <section className="py-12 bg-paper border-t border-line">
+      <section className="py-12 fabric-paper border-t border-line">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 flex flex-wrap items-center justify-between gap-5">
           <p className="font-display font-bold text-ink text-lg">
             {lang === "ar" ? `مهتم بـ ${name}؟` : `Interested in ${name}?`}
@@ -199,7 +213,7 @@ export default function CategoryDetail({
 
 function RestaurantSeoContent() {
   return (
-    <section className="py-14 sm:py-20 bg-paper border-b border-line" aria-labelledby="restaurant-uniform-guide">
+    <section className="py-14 sm:py-20 fabric-paper border-b border-line" aria-labelledby="restaurant-uniform-guide">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-3xl">
           <p className="text-royal text-xs font-bold tracking-widest mb-3">حل كامل لفريق المطعم</p>
@@ -217,7 +231,7 @@ function RestaurantSeoContent() {
             ["الدليفري", "تيشيرتات بولو عملية بألوان ظاهرة ومقاسات مناسبة للشغل خارج المطعم."],
             ["المطبخ والشيف", "جاكت شيف ومرايل بخامات تتحمل الحرارة والبقع والغسيل المتكرر."]
           ].map(([title, text]) => (
-            <article key={title} className="rounded-2xl bg-white border border-line p-5">
+            <article key={title} className="glass-tile rounded-2xl p-5">
               <h3 className="font-display font-bold text-ink text-lg">{title}</h3>
               <p className="text-steel text-sm leading-7 mt-2">{text}</p>
             </article>
@@ -242,7 +256,7 @@ function RestaurantSeoContent() {
                 ["ما الخامة المناسبة للويتر؟", "البيكيه أو القطن المخلوط مناسب للقميص، مع كانفاس أو تويل للأيبرون حسب الاستخدام."],
                 ["هل تنفذون كميات صغيرة أو كبيرة؟", "نراجع الكمية والمقاسات أولًا ونرسل لك عرض سعر مناسب قبل التنفيذ."]
               ].map(([question, answer]) => (
-                <div key={question} className="rounded-xl bg-white border border-line p-4">
+                <div key={question} className="glass-tile rounded-xl p-4">
                   <h3 className="font-bold text-ink text-sm">{question}</h3>
                   <p className="text-steel text-sm leading-7 mt-1">{answer}</p>
                 </div>
@@ -264,17 +278,17 @@ function ShareLink({ slug, name, ar }: { slug: string; name: string; ar: boolean
     } catch {}
   };
   return (
-    <div className="rounded-2xl bg-white border border-line p-5">
+    <div className="glass-tile rounded-2xl p-5">
       <p className="text-steel text-xs font-bold mb-3">{ar ? "لينك الصفحة دي" : "Link to this page"}</p>
       <div className="flex gap-2">
-        <button onClick={copy} className="flex-1 rounded-full border border-ink text-ink text-xs font-bold py-2.5 hover:bg-ink hover:text-white">
+        <button onClick={copy} className="flex-1 rounded-full border border-ink text-ink text-xs font-bold py-2.5 hover:bg-ink hover:text-white transition-colors">
           {ar ? "انسخ اللينك" : "Copy link"}
         </button>
         <a
           href={`https://wa.me/?text=${encodeURIComponent(name + " — " + url)}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex-1 text-center rounded-full bg-[#25D366] text-white text-xs font-bold py-2.5"
+          className="flex-1 text-center rounded-full bg-[#25D366] text-white text-xs font-bold py-2.5 hover:opacity-90 transition-opacity"
         >
           {ar ? "ابعته واتساب" : "Share"}
         </a>

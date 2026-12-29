@@ -9,6 +9,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 import QuoteFloatButton from "@/components/QuoteFloatButton";
+import MetaPixel from "@/components/MetaPixel";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { phones, landline, mapsLink, whatsappLink } from "@/lib/contact";
 
@@ -41,7 +43,24 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ar_EG",
     siteName: "فرست كلاس لليونيفورم",
-    images: ["/logo/logo.png"]
+    title: "تصنيع يونيفورم وزي موحد في مصر | فرست كلاس لليونيفورم",
+    description:
+      "مصنع فرست كلاس لتصنيع اليونيفورم والزي الموحد في مصر منذ 2009 — يونيفورم أمن، مطاعم، مستشفيات، فنادق، مصانع، مدارس وشركات بتطريز اللوجو.",
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "تصنيع يونيفورم وزي موحد في مصر | فرست كلاس لليونيفورم"
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "تصنيع يونيفورم وزي موحد في مصر | فرست كلاس لليونيفورم",
+    description:
+      "مصنع فرست كلاس لتصنيع اليونيفورم والزي الموحد في مصر منذ 2009 — يونيفورم أمن، مطاعم، مستشفيات، فنادق، مصانع، مدارس وشركات بتطريز اللوجو.",
+    images: [DEFAULT_OG_IMAGE]
   },
   robots: { index: true, follow: true },
   verification: { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION }
@@ -99,7 +118,7 @@ const localBusinessJsonLd = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0B0D12"
+  themeColor: "#0B1224"
 };
 
 const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID;
@@ -120,6 +139,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </LangProvider>
         <Analytics />
         <SpeedInsights />
+        <MetaPixel />
         {clarityId && (
           <Script id="ms-clarity" strategy="afterInteractive">
             {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${clarityId}");`}

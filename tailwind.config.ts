@@ -9,14 +9,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#0B0E14",       // near-black, hero / dark sections
-        paper: "#F7F6F2",     // warm off-white section background
+        ink: "#0B1224",       // deep tailored factory navy
+        navy: "#0F1B35",      // elevated navy surface for glass layers
+        paper: "#F7F5F0",     // warm woven off-white section background
         royal: "#16308C",     // primary brand blue (from logo)
         signal: "#D62828",    // brand red (from logo)
-        gold: "#C9A24B",      // premium accent — used sparingly for highlights
-        steel: "#5B6472",     // muted body text on light bg
-        line: "#E4E2DC",      // hairline / stitch dividers
-        mist: "#AEB4C2"       // muted text on dark bg
+        gold: "#C9A24B",      // brushed tailor gold accent
+        goldLight: "#E2C375", // high-contrast gold highlight on dark navy
+        steel: "#4B5563",     // crisp muted body text on light bg (AA+)
+        line: "#E2DFD7",      // hairline / stitch dividers
+        mist: "#CBD3E1"       // crisp readable muted text on dark navy (AA+)
       },
       fontFamily: {
         arabic: ["Cairo", "sans-serif"],

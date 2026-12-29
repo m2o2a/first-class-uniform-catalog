@@ -44,8 +44,8 @@ export const dictionary = {
     },
     clients: {
       eyebrow: "عملاؤنا",
-      title: "شركاء النجاح",
-      sub: "من قطاع الأمن للمستشفيات للفنادق والمصانع — دي شركات وثقت فينا"
+      title: "شركاء العمل والقطاعات",
+      sub: "نصنّع اليونيفورم والزي الموحد للفرق والشركات في مصر منذ 2009"
     },
     contact: {
       eyebrow: "خطوة واحدة تفصلك عن عرض السعر",
@@ -111,8 +111,8 @@ export const dictionary = {
     },
     clients: {
       eyebrow: "Our clients",
-      title: "Partners in the field",
-      sub: "From security to hospitals, hotels to factories — these are the names that trust us"
+      title: "Clients & Sectors",
+      sub: "Manufacturing uniforms and workwear for teams across Egypt since 2009"
     },
     contact: {
       eyebrow: "One step from your quote",

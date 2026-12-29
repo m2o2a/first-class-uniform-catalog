@@ -256,6 +256,74 @@ export const studioDescriptions: Record<string, StudioDescription> = {
   "/ai/accessories-1.jpg": {
     ar: "صورة توضيحية — كاب يونيفورم كحلي داكن سادة مع حزام أمن أسود بتوكة معدنية سوداء. تواصل معنا لطلب عرض سعر.",
     en: "Illustrative image — Plain dark navy uniform cap alongside a plain black webbed security belt with a matte black metal buckle. Contact us for a quote."
+  },
+  "/ai/ai-security-jacket.jpg": {
+    ar: "صورة توضيحية — جاكت أمن كحلي داكن بأكمام طويلة وياقة واقفة بسوستة وإغلاق أمامي مخفي، كتافات بأزرار، وجيبي صدر بغطاء وزر وجيوب جانبية مع بنطلون أسود سادة. تواصل معنا لطلب عرض سعر.",
+    en: "Illustrative image — Dark navy long-sleeve security jacket with stand zip collar, concealed front placket, shoulder epaulets, two buttoned flap chest pockets, and side pockets paired with plain black trousers. Contact us for a quote."
+  },
+  "/ai/ai-nurse.jpg": {
+    ar: "صورة توضيحية — طقم سكراب تمريض أزرق بترولي سادة بياقة V وأكمام قصيرة وجيبين أماميين سفليين مع بنطلون مطابق بجيوب جانبية. تواصل معنا لطلب عرض سعر.",
+    en: "Illustrative image — Plain teal short-sleeve V-neck nursing scrub top with two lower front patch pockets paired with matching teal trousers with side pockets. Contact us for a quote."
+  },
+  "/ai/ai-chef.jpg": {
+    ar: "صورة توضيحية — طقم شيف: جاكت شيف أبيض سادة بأكمام طويلة وأساور مطوية وياقة واقفة وصفين أزرار بيضاء وجيب كم، مع إيبرون وسط أسود وبنطلون أسود. تواصل معنا لطلب عرض سعر.",
+    en: "Illustrative image — Plain white long-sleeve double-breasted chef jacket with stand collar, white buttons, turned cuffs, and sleeve pocket, paired with a black waist apron and black trousers. Contact us for a quote."
+  },
+  "/ai/ai-coverall.jpg": {
+    ar: "صورة توضيحية — أفرول عمل قطعة واحدة رمادي داكن بأكمام طويلة وياقة مطوية وإغلاق أمامي مخفي وجيبي صدر بغطاء وجيب كم مع شرائط عاكسة على الصدر والأكمام وأسفل الأرجل. تواصل معنا لطلب عرض سعر.",
+    en: "Illustrative image — Dark grey long-sleeve one-piece work coverall with fold-down collar, concealed front placket, two flap chest pockets, sleeve pocket, and reflective stripes across chest, sleeves, and lower legs. Contact us for a quote."
+  },
+  "/ai/ai-waiter.jpg": {
+    ar: "صورة توضيحية — طقم ويتر ومطاعم رسمي: قميص أبيض بأكمام طويلة وياقة مع فيست أسود بخمسة أزرار وجيبين أماميين وبابيون أسود وبنطلون أسود سادة. تواصل معنا لطلب عرض سعر.",
+    en: "Illustrative image — Formal waiter uniform set: plain white long-sleeve collared shirt with a five-button black waistcoat, black bow tie, and plain black trousers. Contact us for a quote."
+  },
+  "/ai/medical-2.jpg": {
+    ar: "صورة توضيحية — طقم سكراب طبي أخضر زمردي سادة بياقة V وأكمام قصيرة وجيب صدر أيسر وجيبين أماميين سفليين مع بنطلون مستقيم مطابق. تواصل معنا لطلب عرض سعر.",
+    en: "Illustrative image — Plain emerald-teal short-sleeve V-neck medical scrub top with left chest pocket and two lower patch pockets paired with matching straight-leg trousers. Contact us for a quote."
+  },
+  "/ai/medical-3.jpg": {
+    ar: "صورة توضيحية — طقم سكراب طبي نبيتي داكن سادة بياقة V متداخلة وأكمام قصيرة وجيبين أماميين سفليين مع بنطلون كارجو مطابق بجيوب جانبية بغطاء. تواصل معنا لطلب عرض سعر.",
+    en: "Illustrative image — Plain deep burgundy short-sleeve V-neck scrub top with crossover trim and two lower pockets paired with matching burgundy cargo scrub trousers. Contact us for a quote."
+  },
+  "/ai/doctors-2.jpg": {
+    ar: "صورة توضيحية — بالطو كشف أبيض قصير سادة بأكمام طويلة وياقة مفتوحة وثلاثة أزرار أمامية وجيب صدر وجيبين سفليين. تواصل معنا لطلب عرض سعر.",
+    en: "Illustrative image — Plain white mid-thigh consultation doctor coat with notched lapel, three front buttons, left chest pocket, and two lower hip pockets. Contact us for a quote."
+  },
+  "/ai/doctors-3.jpg": {
+    ar: "صورة توضيحية — بالطو أطباء أبيض سادة بأكمام طويلة وياقة واقفة ومرد إغلاق أمامي مخفي وجيب صدر وجيبين سفليين. تواصل معنا لطلب عرض سعر.",
+    en: "Illustrative image — Plain white long-sleeve doctor lab coat with mandarin stand collar, concealed front placket, chest pocket, and two lower pockets. Contact us for a quote."
+  },
+  "/ai/nursing-3.jpg": {
+    ar: "صورة توضيحية — طقم تمريض: تونيك أبيض بأكمام قصيرة وياقة V وتحديد كحلي على الياقة والجيبين السفليين مع بنطلون كحلي مستقيم. تواصل معنا لطلب عرض سعر.",
+    en: "Illustrative image — Crisp white short-sleeve V-neck nursing tunic with dark navy trim along the neckline and two lower pockets, paired with dark navy straight trousers. Contact us for a quote."
+  },
+  "/ai/nursing-4.jpg": {
+    ar: "صورة توضيحية — طقم سكراب تمريض لافندر فاتح سادة بياقة V وأكمام قصيرة وجيب صدر وجيبين سفليين مع بنطلون مطابق برباط وسط. تواصل معنا لطلب عرض سعر.",
+    en: "Illustrative image — Plain soft lavender short-sleeve V-neck nursing scrub top with chest and lower pockets paired with matching drawstring trousers. Contact us for a quote."
+  },
+  "/ai/cafe-3.jpg": {
+    ar: "صورة توضيحية — مريلة باريستا زيتوني سادة بحمالة رقبة قابلة للضبط ورباط وسط وجيب أمامي مقسم فوق تيشيرت بولو رمادي فحمي بأكمام قصيرة. تواصل معنا لطلب عرض سعر.",
+    en: "Illustrative image — Plain olive-green barista bib apron with adjustable neck strap, waist ties, and divided front pocket over a plain charcoal short-sleeve polo shirt. Contact us for a quote."
+  },
+  "/ai/school-2.jpg": {
+    ar: "صورة توضيحية — زي مدرسي سادة بدون شعارات: قميص أبيض بأكمام قصيرة وياقة وأزرار أمامية مع جيبة رمادي داكن بكسرات منتظمة. تواصل معنا لطلب عرض سعر.",
+    en: "Illustrative image — Plain unbranded school uniform set: crisp white short-sleeve collared button-up shirt with a dark grey box-pleated skirt. Contact us for a quote."
+  },
+  "/ai/school-3.jpg": {
+    ar: "صورة توضيحية — زي مدرسي شتوي سادة بدون شعارات: بلوفر تريكو كحلي داكن بياقة V فوق قميص أبيض بياقة مع بنطلون رمادي مستقيم. تواصل معنا لطلب عرض سعر.",
+    en: "Illustrative image — Plain unbranded winter school uniform: dark navy V-neck knit pullover sweater layered over a plain white collared shirt with medium-grey straight trousers. Contact us for a quote."
+  },
+  "/ai/pants-2.jpg": {
+    ar: "صورة توضيحية — بنطلون يونيفورم كلاسيك أسود سادة بقصة مستقيمة وعراوي حزام وجيوب أمامية مائلة وكسرة أمامية. تواصل معنا لطلب عرض سعر.",
+    en: "Illustrative image — Plain black classic straight-leg uniform trousers with belt loops, front slant pockets, and crisp front creases. Contact us for a quote."
+  },
+  "/ai/waist-apron-2.jpg": {
+    ar: "صورة توضيحية — إيبرون وسط طويل (بيسترو) نبيتي داكن سادة برباط وسط طويل وجيبين أماميين. تواصل معنا لطلب عرض سعر.",
+    en: "Illustrative image — Plain deep burgundy long bistro waist apron with waist tie straps and two front pockets. Contact us for a quote."
+  },
+  "/ai/waist-apron-3.jpg": {
+    ar: "صورة توضيحية — إيبرون وسط قصير رمادي فحمي سادة برباط وسط وثلاثة جيوب أمامية عملية. تواصل معنا لطلب عرض سعر.",
+    en: "Illustrative image — Plain charcoal-grey short server waist apron with waist ties and three front utility pockets. Contact us for a quote."
   }
 };
 

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { useLang } from "@/lib/lang-context";
 import { whatsappLink, telLink, phones } from "@/lib/contact";
 import { getCategory } from "@/lib/categories";
@@ -23,22 +22,23 @@ export default function ProductDetail({ product, photos = [] }: { product: Produ
   return (
     <>
       <section className="relative py-14 sm:py-16 bg-ink fabric-texture overflow-hidden">
-        <div className="pointer-events-none absolute -top-32 start-1/3 w-[50vw] h-[50vw] rounded-full bg-royal/25 blur-[120px]" />
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="relative z-10 mx-auto max-w-5xl px-5 sm:px-8">
-          <p className="text-signal text-xs tracking-widest2 font-bold mb-2">FIRST CLASS FOR UNIFORM</p>
-          <h1 className="text-white text-3xl sm:text-4xl font-black">{name}</h1>
-          {section && (
-            <Link href={`/sections/${section.slug}`} className="inline-block mt-3 text-mist hover:text-white text-sm">
-              {ar ? "← قسم " + section.ar : "← " + section.en}
-            </Link>
-          )}
-        </motion.div>
+        <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
+          <div className="glass-navy rounded-3xl p-6 sm:p-8 max-w-3xl fc-hero-enter">
+            <p className="text-goldLight text-xs tracking-widest2 font-bold mb-2">FIRST CLASS FOR UNIFORM</p>
+            <h1 className="text-white font-display text-3xl sm:text-4xl font-bold">{name}</h1>
+            {section && (
+              <Link href={`/sections/${section.slug}`} className="inline-block mt-3 text-mist hover:text-goldLight text-sm transition-colors">
+                {ar ? "← قسم " + section.ar : "← " + section.en}
+              </Link>
+            )}
+          </div>
+        </div>
       </section>
 
-      <section className="mx-auto max-w-5xl px-5 sm:px-8 py-10 grid gap-8 lg:grid-cols-2">
-        <div>
+      <section className="mx-auto max-w-6xl px-5 sm:px-8 py-12 grid gap-10 lg:grid-cols-12 items-start">
+        <div className="lg:col-span-7">
           {photos.length > 0 ? (
-            <div className="grid grid-cols-2 gap-x-3 gap-y-5">
+            <div className={`grid ${photos.length === 1 ? "grid-cols-1 max-w-lg" : "grid-cols-1 sm:grid-cols-2"} gap-5`}>
               {photos.map((src, i) => (
                 <WatermarkImage
                   key={src}
@@ -81,7 +81,7 @@ export default function ProductDetail({ product, photos = [] }: { product: Produ
           )}
         </div>
 
-        <div className="space-y-6">
+        <div className="lg:col-span-5 space-y-6">
           <div>
             <h2 className="text-lg font-black text-ink mb-2">{ar ? "الوصف" : "Description"}</h2>
             <p className="text-steel leading-8">{desc}</p>

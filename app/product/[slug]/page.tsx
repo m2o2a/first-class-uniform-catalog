@@ -4,7 +4,7 @@ import { products, getProduct } from "@/lib/products";
 import { getCategory } from "@/lib/categories";
 import ProductDetail from "@/components/ProductDetail";
 import { firstTrustedProductPhoto, listProductPhotos, listTrustedProductPhotos } from "@/lib/product-photos";
-import { BRAND_AR, pageMetadata } from "@/lib/seo";
+import { BRAND_AR, DEFAULT_OG_IMAGE, pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
@@ -15,7 +15,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     absoluteTitle: true,
     description: p.descAr,
     path: `/product/${p.slug}`,
-    image: firstTrustedProductPhoto(p.slug) ?? "/logo/logo.png"
+    image: firstTrustedProductPhoto(p.slug) ?? DEFAULT_OG_IMAGE
   });
 }
 

@@ -8,6 +8,7 @@ import { useLang } from "@/lib/lang-context";
 import { useCart, OrderType } from "@/lib/cart-context";
 import { whatsappLink } from "@/lib/contact";
 import { DEPOSIT_PERCENT } from "@/lib/pricing";
+import { trackMetaLead } from "@/lib/meta-pixel";
 
 type Props = {
   open: boolean;
@@ -70,6 +71,7 @@ export default function ProductModal({ open, onClose, src, name, categorySlug, o
       if (!data.ok) throw new Error();
       setNotified(!!data.notified);
       setView("sampleDone");
+      trackMetaLead();
     } catch {
       setErr(ar ? "حصل خطأ، حاول تاني" : "Something went wrong");
     } finally {
@@ -91,6 +93,9 @@ export default function ProductModal({ open, onClose, src, name, categorySlug, o
           onClick={onClose}
         >
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={name}
             onClick={(e) => e.stopPropagation()}
             initial={{ y: 60, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}

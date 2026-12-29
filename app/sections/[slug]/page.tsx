@@ -6,7 +6,7 @@ import { getDetail } from "@/lib/category-details";
 import { firstTrustedCategoryPhoto, listCategoryPhotos, listTrustedCategoryPhotos } from "@/lib/product-photos";
 import { getSectionSeo } from "@/lib/section-seo";
 import type { Metadata } from "next";
-import { BRAND_AR, pageMetadata } from "@/lib/seo";
+import { BRAND_AR, DEFAULT_OG_IMAGE, pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
@@ -23,7 +23,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     absoluteTitle: true,
     description,
     path: `/sections/${c.slug}`,
-    image: firstTrustedCategoryPhoto(c.slug) ?? "/logo/logo.png"
+    image: firstTrustedCategoryPhoto(c.slug) ?? DEFAULT_OG_IMAGE
   });
 }
 

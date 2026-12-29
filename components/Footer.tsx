@@ -3,19 +3,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLang } from "@/lib/lang-context";
-import { phones, landline, telLink, whatsappLink, mapsLink } from "@/lib/contact";
+import { phones, landline, telLink, whatsappLink, mapsLink, facebookUrl } from "@/lib/contact";
+import { isMetaPixelEnabled } from "@/lib/meta-pixel";
 
 export default function Footer() {
   const { t, lang } = useLang();
 
   return (
-    <footer className="relative bg-ink text-white overflow-hidden">
-      <div className="pointer-events-none absolute -bottom-24 start-1/4 w-[40vw] h-[40vw] rounded-full bg-royal/15 blur-[120px]" />
-      <hr className="stitch stitch-light relative z-10" />
+    <footer className="relative bg-ink fabric-texture text-white overflow-hidden">
+      <hr className="stitch-gold relative z-10" />
       <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 py-12 grid gap-10 md:grid-cols-4">
         <div className="md:col-span-2">
           <div className="flex items-center gap-2.5 mb-3">
-            <span className="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-sm"><Image src="/logo/logo-mark.png" alt="First Class" width={30} height={30} /></span>
+            <span className="w-9 h-9 rounded-full bg-white ring-1 ring-gold/50 flex items-center justify-center shadow-sm"><Image src="/logo/logo-mark.png" alt="First Class" width={30} height={30} /></span>
             <span className="font-display font-bold tracking-wide">FIRST CLASS FOR UNIFORM</span>
           </div>
           <p className="text-mist text-sm max-w-sm leading-7">
@@ -84,10 +84,30 @@ export default function Footer() {
           >
             📍 {lang === "ar" ? "موقع المصنع على الخريطة" : "Factory location on map"}
           </a>
+          {facebookUrl && (
+            <a
+              href={facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2.5 inline-flex items-center gap-2 text-sm text-mist hover:text-goldLight transition-colors"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                <path d="M13.5 21v-8.2h2.75l.41-3.2H13.5V7.55c0-.93.26-1.56 1.59-1.56h1.7V3.13c-.3-.04-1.31-.13-2.49-.13-2.46 0-4.15 1.5-4.15 4.26v2.34H7.36v3.2h2.79V21h3.35z" />
+              </svg>
+              <span>{lang === "ar" ? "صفحتنا على فيسبوك" : "Facebook page"}</span>
+            </a>
+          )}
         </div>
       </div>
-      <div className="relative z-10 border-t border-white/10 pt-5 pb-24 sm:pb-6 px-4 text-center text-xs text-mist">
-        © {new Date().getFullYear()} First Class For Uniform — {t.footer.rights}
+      <div className="relative z-10 border-t border-white/10 pt-5 pb-24 sm:pb-6 px-4 text-center text-xs text-mist space-y-2">
+        <p>© {new Date().getFullYear()} First Class For Uniform — {t.footer.rights}</p>
+        {isMetaPixelEnabled && (
+          <p className="text-mist/80 max-w-2xl mx-auto leading-6">
+            {lang === "ar"
+              ? "ملاحظة خصوصية: يستخدم الموقع Meta Pixel لقياس الزيارات ونقرات واتساب وطلبات عروض الأسعار دون إرسال أسماء أو أرقام هواتف أو بيانات شخصية."
+              : "Privacy note: This site uses Meta Pixel to measure page visits, WhatsApp clicks, and quote requests without sending personal names, phone numbers, or contact details."}
+          </p>
+        )}
       </div>
     </footer>
   );

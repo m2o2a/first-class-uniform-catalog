@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, readdirSync, writeFileSync } from "fs";
 import { execSync } from "child_process";
 import { makeLogos } from "./make-logo.mjs";
 
-const markers = ["tsconfig.json", "public/studio", "public/clients"];
+const markers = ["tsconfig.json", "public/studio"];
 const missing = markers.filter((d) => !existsSync(d) || (d.startsWith("public") && readdirSync(d).length === 0));
 
 if (missing.length > 0) {

@@ -154,19 +154,24 @@ const STUDIO_FILES_BY_CATEGORY: Record<string, string[]> = {
   ]
 };
 
-// Illustrative AI garment-only photos (public/ai/*) ONLY for sections with no trusted studio photo.
-// NEVER used in portfolio (/projects), clients (/clients), or Product JSON-LD.
+// Illustrative AI garment/uniform photos (public/ai/*).
+// Always rendered with visible "صورة توضيحية / Illustrative image" label.
+// NEVER used in portfolio (/projects), clients (/clients), Product JSON-LD, Open Graph, or sitemap.
 const AI_FILES_BY_CATEGORY: Record<string, string[]> = {
-  medical: ["medical-1.jpg"],
-  doctors: ["doctors-1.jpg"],
-  nursing: ["nursing-1.jpg"],
-  cafe: ["cafe-1.jpg"],
-  school: ["school-1.jpg"],
-  pants: ["pants-1.jpg"],
+  medical: ["medical-1.jpg", "medical-2.jpg", "medical-3.jpg"],
+  doctors: ["doctors-1.jpg", "doctors-2.jpg", "doctors-3.jpg"],
+  nursing: ["nursing-1.jpg", "ai-nurse.jpg", "nursing-3.jpg", "nursing-4.jpg"],
+  cafe: ["cafe-1.jpg", "cafe-3.jpg"],
+  school: ["school-1.jpg", "school-2.jpg", "school-3.jpg"],
+  pants: ["pants-1.jpg", "pants-2.jpg"],
   "bib-apron": ["bib-apron-1.jpg"],
-  "waist-apron": ["waist-apron-1.jpg"],
+  "waist-apron": ["waist-apron-1.jpg", "waist-apron-2.jpg", "waist-apron-3.jpg"],
   custom: ["custom-1.jpg"],
-  accessories: ["accessories-1.jpg"]
+  accessories: ["accessories-1.jpg"],
+  security: ["ai-security-jacket.jpg"],
+  chef: ["ai-chef.jpg"],
+  coveralls: ["ai-coverall.jpg"],
+  restaurant: ["ai-waiter.jpg"]
 };
 
 // Primary owner per studio group for /all-products so each studio photo appears once on that page.
@@ -196,9 +201,10 @@ const STUDIO_FILES_BY_PRODUCT: Record<string, string[]> = {
 // NEVER used in Product JSON-LD.
 const AI_FILES_BY_PRODUCT: Record<string, string[]> = {
   "baggy-cargo-pants": ["pants-1.jpg"],
+  "classic-security-trousers": ["pants-2.jpg"],
   "bib-apron": ["bib-apron-1.jpg"],
   "twill-bib-apron": ["bib-apron-1.jpg"],
-  "waist-apron": ["waist-apron-1.jpg"],
+  "waist-apron": ["waist-apron-1.jpg", "waist-apron-2.jpg", "waist-apron-3.jpg"],
   cap: ["accessories-1.jpg"],
   "security-belt": ["accessories-1.jpg"]
 };
@@ -239,11 +245,11 @@ export function firstTrustedCategoryPhoto(slug: string): string | undefined {
   return listTrustedCategoryPhotos(slug)[0];
 }
 
-// Display photos for section galleries & cards (trusted studio photos, or labeled illustrative AI photo if section has none).
+// Display photos for section galleries & cards (trusted studio photos + labeled illustrative AI photos).
 export function listCategoryPhotos(slug: string): string[] {
   const trusted = listTrustedCategoryPhotos(slug);
-  if (trusted.length > 0) return trusted;
-  return resolveAiList(AI_FILES_BY_CATEGORY[slug]);
+  const ai = resolveAiList(AI_FILES_BY_CATEGORY[slug]);
+  return [...trusted, ...ai];
 }
 
 export function firstCategoryPhoto(slug: string): string | undefined {
@@ -282,9 +288,7 @@ export function listAllProductsByCategory(): { category: Category; photos: strin
   return categories
     .map((c) => {
       const studio = resolveStudioList(PRIMARY_STUDIO_BY_CATEGORY[c.slug]);
-      const ai = studio.length === 0 && !STUDIO_FILES_BY_CATEGORY[c.slug]
-        ? resolveAiList(AI_FILES_BY_CATEGORY[c.slug])
-        : [];
+      const ai = resolveAiList(AI_FILES_BY_CATEGORY[c.slug]);
       return { category: c, photos: [...studio, ...ai] };
     })
     .filter((d) => d.photos.length > 0);
