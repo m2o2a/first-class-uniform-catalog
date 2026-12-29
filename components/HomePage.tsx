@@ -73,7 +73,7 @@ function StatsStrip() {
   );
 }
 
-export default function HomePage() {
+export default function HomePage({ previewPhotos }: { previewPhotos?: Record<string, string[]> }) {
   const { t, lang } = useLang();
   const featured = categories.slice(0, 8);
 
@@ -102,7 +102,7 @@ export default function HomePage() {
           />
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
             {featured.map((c, i) => (
-              <CategoryCard key={c.slug} category={c} index={i} />
+              <CategoryCard key={c.slug} category={c} index={i} photos={previewPhotos?.[c.slug]} />
             ))}
           </div>
           <div className="text-center mt-10">
@@ -126,7 +126,7 @@ export default function HomePage() {
           />
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {productTypes.map((c, i) => (
-              <CategoryCard key={c.slug} category={c} index={i} />
+              <CategoryCard key={c.slug} category={c} index={i} photos={previewPhotos?.[c.slug]} />
             ))}
           </div>
         </div>

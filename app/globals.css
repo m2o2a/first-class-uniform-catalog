@@ -13,6 +13,12 @@ body {
   color: #0b0e14;
 }
 
+/* Preserve natural Arabic cursive letter-joining in RTL while keeping wide tracking for English LTR */
+[dir="rtl"] .tracking-widest2,
+[dir="rtl"] .tracking-widest {
+  letter-spacing: 0 !important;
+}
+
 /* Signature motif: a stitched seam divider — nods to garment construction */
 .stitch {
   border: none;

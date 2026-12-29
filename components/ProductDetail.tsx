@@ -1,14 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { useLang } from "@/lib/lang-context";
 import { whatsappLink, telLink, phones } from "@/lib/contact";
 import { getCategory } from "@/lib/categories";
 import { Product, productsInSection, sizeTables, sizeTipsAr, sizeTipsEn } from "@/lib/products";
 import WatermarkImage from "@/components/WatermarkImage";
+import { getStudioCaption } from "@/lib/studio-descriptions";
 
-export default function ProductDetail({ product, photoCount = 4 }: { product: Product; photoCount?: number }) {
+export default function ProductDetail({ product, photos = [] }: { product: Product; photos?: string[] }) {
   const { lang } = useLang();
   const ar = lang === "ar";
   const name = ar ? product.ar : product.en;
@@ -17,7 +19,6 @@ export default function ProductDetail({ product, photoCount = 4 }: { product: Pr
   const section = getCategory(product.section);
   const related = productsInSection(product.section).filter((p) => p.slug !== product.slug);
   const msg = ar ? `أهلاً، شفت «${product.ar}» على الموقع وعايز عرض سعر` : `Hi, I saw "${product.en}" on your website and would like a quote`;
-  const photos = Array.from({ length: Math.min(photoCount, 4) });
 
   return (
     <>
@@ -36,12 +37,48 @@ export default function ProductDetail({ product, photoCount = 4 }: { product: Pr
 
       <section className="mx-auto max-w-5xl px-5 sm:px-8 py-10 grid gap-8 lg:grid-cols-2">
         <div>
-          <div className="grid grid-cols-2 gap-3">
-            {photos.map((_, i) => (
-              <WatermarkImage key={i} src={`/products/${product.section}/${i + 1}.jpg`} alt={name} fallbackLabel={name} customizable={false} />
-            ))}
-          </div>
-          <p className="text-steel text-xs mt-2">{ar ? "* صور من شغلنا في نفس القسم — الموديل بيتنفذ حسب طلبك." : "* Photos from our work in this category — made to your specification."}</p>
+          {photos.length > 0 ? (
+            <div className="grid grid-cols-2 gap-x-3 gap-y-5">
+              {photos.map((src, i) => (
+                <WatermarkImage
+                  key={src}
+                  src={src}
+                  alt={
+                    ar
+                      ? `${product.ar} — تصنيع فرست كلاس لليونيفورم في مصر - صورة ${i + 1}`
+                      : `${product.en} — First Class For Uniform Egypt - Photo ${i + 1}`
+                  }
+                  fallbackLabel={name}
+                  categorySlug={product.section}
+                  caption={getStudioCaption(src, lang)}
+                  customizable={false}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="aspect-[4/3] rounded-2xl border border-dashed border-line bg-paper p-6 flex flex-col items-center justify-center text-center gap-3">
+              <span className="w-14 h-14 rounded-full bg-white border border-line flex items-center justify-center shadow-sm">
+                <Image src="/logo/logo-mark.png" alt="First Class For Uniform" width={36} height={36} />
+              </span>
+              <p className="font-display font-bold text-ink text-base">{name}</p>
+              <p className="text-steel text-xs max-w-xs">
+                {ar
+                  ? "جاري تصوير نماذج المصنع لهذا الصنف — تواصل معنا على واتساب لطلب عرض سعر وعينة."
+                  : "Workshop photos for this product are being prepared — message us on WhatsApp for a quote or sample."}
+              </p>
+              <a
+                href={whatsappLink(msg)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 rounded-full bg-[#25D366] text-white text-xs font-semibold px-5 py-2 hover:opacity-90 transition-opacity"
+              >
+                {ar ? "اطلب عرض سعر على واتساب" : "Get a quote on WhatsApp"}
+              </a>
+            </div>
+          )}
+          {photos.length > 0 && (
+            <p className="text-steel text-xs mt-2">{ar ? "* صور من شغلنا في نفس القسم — الموديل بيتنفذ حسب طلبك." : "* Photos from our work in this category — made to your specification."}</p>
+          )}
         </div>
 
         <div className="space-y-6">
@@ -83,7 +120,7 @@ export default function ProductDetail({ product, photoCount = 4 }: { product: Pr
                   <p className="font-bold text-ink mb-2">{ar ? t.titleAr : t.titleEn}</p>
                   <table className="w-full text-sm border border-line">
                     <thead><tr>{(ar ? t.colsAr : t.colsEn).map((c) => <th key={c} className="bg-paper border border-line p-2">{c}</th>)}</tr></thead>
-                    <tbody>{t.rows.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} className="border border-line p-2 text-center">{c}</td>)}</tr>)}</tbody>
+                    <tbody>{t.rows.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} dir="ltr" className="border border-line p-2 text-center whitespace-nowrap">{c}</td>)}</tr>)}</tbody>
                   </table>
                 </div>
               );

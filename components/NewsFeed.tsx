@@ -28,7 +28,18 @@ function PostCard({ p, i, ar }: { p: FbPost; i: number; ar: boolean }) {
         <div className="relative aspect-square bg-paper">
           {/* صور فيسبوك من سيرفراتهم مباشرة */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.images[img]} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+          <img
+            src={p.images[img]}
+            alt={
+              p.message
+                ? p.message.replace(/\s+/g, " ").trim().slice(0, 80)
+                : ar
+                  ? "صورة من أعمال فرست كلاس لتصنيع اليونيفورم في مصر"
+                  : "Recent uniform manufacturing work by First Class For Uniform Egypt"
+            }
+            loading="lazy"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
           {p.images.length > 1 && (
             <div className="absolute bottom-2 inset-x-0 flex justify-center gap-1.5">
               {p.images.slice(0, 10).map((_, k) => (

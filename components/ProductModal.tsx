@@ -106,18 +106,26 @@ export default function ProductModal({ open, onClose, src, name, categorySlug, o
               ✕
             </button>
 
-            <div className="relative aspect-square md:aspect-auto md:min-h-[520px] bg-paper overflow-hidden">
+            <div className="relative aspect-square md:aspect-auto md:min-h-[520px] bg-[#F6F6F4] overflow-hidden">
               <motion.div
                 className="absolute inset-0"
-                initial={{ scale: 1.12 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
               >
-                <Image src={src} alt={name} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+                <Image src={src} alt={name} fill priority sizes="(max-width: 768px) 100vw, 50vw" className="object-contain p-4" />
               </motion.div>
-              <div className="absolute bottom-3 end-3">
-                <span className="block rounded-full bg-white/90 p-1 shadow"><Image src="/logo/logo-mark.png" alt="" width={34} height={34} /></span>
-              </div>
+              {src.startsWith("/ai/") ? (
+                <div className="absolute top-3 start-3">
+                  <span className="inline-block rounded-full bg-ink/80 text-white text-xs font-semibold px-3 py-1 shadow">
+                    {ar ? "صورة توضيحية" : "Illustrative image"}
+                  </span>
+                </div>
+              ) : (
+                <div className="absolute bottom-3 end-3">
+                  <span className="block rounded-full bg-white/90 p-1 shadow"><Image src="/logo/logo-mark.png" alt="" width={34} height={34} /></span>
+                </div>
+              )}
             </div>
 
             <div className="p-6 sm:p-8 flex flex-col">

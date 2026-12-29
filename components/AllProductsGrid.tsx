@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLang } from "@/lib/lang-context";
 import WatermarkImage from "@/components/WatermarkImage";
+import { getStudioCaption } from "@/lib/studio-descriptions";
 import { Category } from "@/lib/categories";
 
 export default function AllProductsGrid({
@@ -47,13 +48,15 @@ export default function AllProductsGrid({
                     {lang === "ar" ? "عرض القسم" : "View section"}
                   </Link>
                 </div>
-                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-x-4 gap-y-6">
                   {photos.map((src, i) => (
                     <WatermarkImage
                       key={src}
                       src={src}
                       alt={`${name} - فرست كلاس لليونيفورم - موديل ${i + 1}`}
                       fallbackLabel={name}
+                      categorySlug={category.slug}
+                      caption={getStudioCaption(src, lang)}
                     />
                   ))}
                 </div>

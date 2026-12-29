@@ -1,28 +1,31 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { useLang } from "@/lib/lang-context";
 import { whatsappLink, telLink, phones } from "@/lib/contact";
 import { Category, categories } from "@/lib/categories";
 import type { CategoryDetail as Detail } from "@/lib/category-details";
 import WatermarkImage from "@/components/WatermarkImage";
+import { getStudioCaption } from "@/lib/studio-descriptions";
 import { SITE } from "@/lib/site";
 
 export default function CategoryDetail({
   category,
-  photoCount = 8,
-  detail
+  photos = [],
+  detail,
+  h1Ar
 }: {
   category: Category;
-  photoCount?: number;
+  photos?: string[];
   detail?: Detail;
+  h1Ar?: string;
 }) {
   const { t, lang } = useLang();
   const name = lang === "ar" ? category.ar : category.en;
+  const heading = lang === "ar" ? h1Ar || category.ar : category.en;
   const desc = lang === "ar" ? category.descAr : category.descEn;
-
-  const placeholders = Array.from({ length: photoCount });
 
   return (
     <>
@@ -38,7 +41,7 @@ export default function CategoryDetail({
           <p className="text-signal text-xs tracking-widest2 font-bold mb-2">
             FIRST CLASS FOR UNIFORM
           </p>
-          <h1 className="font-display font-bold text-white text-3xl sm:text-5xl">{name}</h1>
+          <h1 className="font-display font-bold text-white text-3xl sm:text-5xl leading-tight">{heading}</h1>
           <p className="text-mist mt-2 max-w-lg">{desc}</p>
           <Link
             href={`/quote?model=${category.slug}`}
@@ -100,17 +103,53 @@ export default function CategoryDetail({
           <div className="flex items-center justify-between mb-6">
             <h2 className="font-display font-bold text-xl text-ink">{t.categoryPage.gallery}</h2>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {placeholders.map((_, i) => (
-              <WatermarkImage
-                key={i}
-                src={`/products/${category.slug}/${i + 1}.jpg`}
-                alt={`${name} - تصنيع فرست كلاس لليونيفورم بتطريز اللوجو - موديل ${i + 1}`}
-                fallbackLabel={name}
-              />
-            ))}
-          </div>
-          <p className="text-steel text-xs mt-6 max-w-lg">{t.categoryPage.placeholderNote}</p>
+          {photos.length > 0 ? (
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-6">
+              {photos.map((src, i) => (
+                <WatermarkImage
+                  key={src}
+                  src={src}
+                  alt={
+                    lang === "ar"
+                      ? `${heading} — تصنيع فرست كلاس لليونيفورم - موديل ${i + 1}`
+                      : `${category.en} manufactured by First Class For Uniform - Model ${i + 1}`
+                  }
+                  fallbackLabel={name}
+                  categorySlug={category.slug}
+                  caption={getStudioCaption(src, lang)}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-2xl border border-dashed border-line bg-paper px-6 py-14 text-center flex flex-col items-center justify-center gap-4">
+              <span className="w-16 h-16 rounded-full bg-white border border-line flex items-center justify-center shadow-sm">
+                <Image src="/logo/logo-mark.png" alt="First Class For Uniform" width={40} height={40} />
+              </span>
+              <div className="max-w-md">
+                <p className="font-display font-bold text-ink text-lg">{name}</p>
+                <p className="text-steel text-sm mt-1.5 leading-7">
+                  {lang === "ar"
+                    ? "جاري تحديث صور المصنع لهذا القسم. تواصل معنا على واتساب لإرسال صور الموديلات المتوفرة أو طلب عينة."
+                    : "Workshop photos for this section are being updated. Message us on WhatsApp for available model photos or a sample."}
+                </p>
+              </div>
+              <a
+                href={whatsappLink(
+                  lang === "ar"
+                    ? `مرحبًا، حابب أطلب عرض سعر وصور موديلات ${category.ar}`
+                    : `Hi, I'd like a quote and model photos for ${category.en}`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full bg-[#25D366] text-white text-sm font-semibold px-6 py-2.5 hover:opacity-90 transition-opacity"
+              >
+                {lang === "ar" ? "اطلب عرض سعر على واتساب" : "Get a quote on WhatsApp"}
+              </a>
+            </div>
+          )}
+          {photos.length > 0 && (
+            <p className="text-steel text-xs mt-6 max-w-lg">{t.categoryPage.placeholderNote}</p>
+          )}
         </div>
       </section>
 

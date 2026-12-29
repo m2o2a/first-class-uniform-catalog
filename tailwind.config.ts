@@ -20,8 +20,8 @@ const config: Config = {
       },
       fontFamily: {
         arabic: ["Cairo", "sans-serif"],
-        display: ["Space Grotesk", "sans-serif"],
-        body: ["Inter", "sans-serif"]
+        display: ["Cairo", "Space Grotesk", "sans-serif"],
+        body: ["Cairo", "Inter", "sans-serif"]
       },
       backgroundImage: {
         "fabric-grid":

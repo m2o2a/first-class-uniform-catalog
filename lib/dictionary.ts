@@ -17,9 +17,9 @@ export const dictionary = {
     },
     hero: {
       eyebrow: "متخصصون في اليونيفورم منذ 2009",
-      title1: "FIRST CLASS",
-      title2: "FOR UNIFORM",
-      tagline: "حلول يونيفورم فاخرة لكل قطاع",
+      title1: "تصنيع يونيفورم وزي موحد في مصر",
+      title2: "فرست كلاس لليونيفورم · FIRST CLASS",
+      tagline: "زي موحد للأمن، المطاعم، المستشفيات، الفنادق، المصانع، المدارس والشركات",
       browse: "تصفح المجموعة",
       whatsapp: "واتساب",
       call: "اتصل بنا"

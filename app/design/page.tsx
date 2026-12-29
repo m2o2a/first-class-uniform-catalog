@@ -32,7 +32,17 @@ export default function DesignPage() {
               className="group bg-white rounded-xl border border-line hover:border-royal hover:shadow-lg transition p-2 aspect-[4/5] relative"
               aria-label={`model ${i}`}
             >
-              <Image src={templateSrc(i)} alt="" fill sizes="200px" className="object-contain p-2 group-hover:scale-105 transition" />
+              <Image
+                src={templateSrc(i)}
+                alt={
+                  lang === "ar"
+                    ? `نموذج تصميم يونيفورم رقم ${i} — فرست كلاس لليونيفورم`
+                    : `Uniform design template #${i} — First Class For Uniform`
+                }
+                fill
+                sizes="200px"
+                className="object-contain p-2 group-hover:scale-105 transition"
+              />
             </button>
           ))}
         </div>

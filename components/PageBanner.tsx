@@ -24,12 +24,12 @@ export default function PageBanner({
         transition={{ duration: 0.5, ease: "easeOut" }}
         className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8"
       >
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-1 text-[11px] tracking-widest2 font-bold text-signal mb-4">
-          <span className="w-1.5 h-1.5 rounded-full bg-signal animate-pulse" />
+        <span className="inline-flex items-center gap-2 rounded-full border border-white/20 px-3.5 py-1 text-[11px] tracking-widest2 font-bold text-gold mb-4">
+          <span className="w-1.5 h-1.5 rounded-full bg-gold" />
           {eyebrow.toUpperCase()}
         </span>
-        <h1 className="font-display font-bold text-white text-3xl sm:text-5xl">{title}</h1>
-        {sub && <p className="text-mist mt-2 max-w-lg">{sub}</p>}
+        <h1 className="font-display font-bold text-white text-3xl sm:text-5xl leading-tight">{title}</h1>
+        {sub && <p className="text-mist mt-3 max-w-xl leading-7">{sub}</p>}
       </motion.div>
     </section>
   );

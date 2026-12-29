@@ -23,10 +23,10 @@ export default function SectionHeading({
     >
       <span
         className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[11px] tracking-widest2 font-bold mb-4 ${
-          dark ? "border-white/20 text-signal" : "border-line text-signal bg-white"
+          dark ? "border-white/20 text-gold" : "border-line text-royal bg-white"
         }`}
       >
-        <span className="w-1.5 h-1.5 rounded-full bg-signal animate-pulse" />
+        <span className={`w-1.5 h-1.5 rounded-full ${dark ? "bg-gold" : "bg-royal"}`} />
         {eyebrow.toUpperCase()}
       </span>
       <h2
