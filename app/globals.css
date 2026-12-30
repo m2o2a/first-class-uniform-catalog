@@ -4,31 +4,79 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --fc-navy: #0b1224;
+  --fc-navy-mid: #101d3b;
+  --fc-royal: #16308c;
+  --fc-gold: #c9a24b;
+  --fc-gold-light: #e2c375;
+  --fc-paper: #f7f5f0;
+  --fc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
   background-color: #ffffff;
-  color: #0b0e14;
+  color: #0b1224;
 }
 
-/* Signature motif: a stitched seam divider — nods to garment construction */
+/* Preserve natural Arabic cursive letter-joining in RTL while keeping wide tracking for English LTR */
+[dir="rtl"] .tracking-widest2,
+[dir="rtl"] .tracking-widest {
+  letter-spacing: 0 !important;
+}
+
+/* ── Factory Identity: Woven Twill & Saddle-Stitch Seams ──────────────── */
+
+/* Signature saddle-stitch divider — nods to industrial garment seams */
 .stitch {
   border: none;
   height: 0;
-  border-top: 2px dashed rgba(11, 14, 20, 0.16);
+  border-top: 1.5px dashed rgba(11, 18, 36, 0.22);
 }
 .stitch-light {
-  border-top: 2px dashed rgba(255, 255, 255, 0.22);
+  border-top: 1.5px dashed rgba(226, 195, 117, 0.38);
+}
+.stitch-gold {
+  border: none;
+  height: 0;
+  border-top: 1.5px dashed rgba(201, 162, 75, 0.5);
 }
 
+/* Diagonal twill fabric weave — pure CSS, zero extra image weight */
 .fabric-texture {
-  background-image: linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 26px 26px;
+  background-color: #0b1224;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 20% 0%, rgba(22, 48, 140, 0.42), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 85% 95%, rgba(201, 162, 75, 0.14), transparent 60%),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.026) 0px,
+      rgba(255, 255, 255, 0.026) 1px,
+      transparent 1px,
+      transparent 7px
+    ),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: auto, auto, auto, 28px 28px, 28px 28px;
 }
-/* شعار فرست كلاس كعلامة مائية فوق الخلفيات السودا */
+
+/* Subtle woven paper texture for light atelier sections */
+.fabric-paper {
+  background-color: #f7f5f0;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(11, 18, 36, 0.018) 0px,
+    rgba(11, 18, 36, 0.018) 1px,
+    transparent 1px,
+    transparent 9px
+  );
+}
+
+/* Subtle First Class woven crest watermark behind dark hero/banner sections */
 .bg-ink.fabric-texture:not(.absolute) {
   position: relative;
   isolation: isolate;
@@ -41,14 +89,12 @@ body {
   pointer-events: none;
   background-image: url("/logo/logo-mark.png");
   background-repeat: repeat;
-  background-size: 110px 110px;
+  background-size: 120px 120px;
   background-position: center;
-  opacity: 0.05;
+  opacity: 0.035;
 }
 
-
-
-/* Premium gold-royal gradient text, used sparingly for emphasis */
+/* Premium gold-royal gradient text */
 .text-gradient {
   background-image: linear-gradient(90deg, #16308c, #c9a24b);
   -webkit-background-clip: text;
@@ -56,42 +102,367 @@ body {
   color: transparent;
 }
 
-/* Frosted glass panel, used on the header and floating cards */
+/* ── Glassmorphism Surfaces (Factory Navy + Warm Linen Glass) ─────────── */
+
+/* Frosted navy header */
+.glass-header {
+  background: rgba(11, 18, 36, 0.78);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+.glass-header-scrolled {
+  background: rgba(11, 18, 36, 0.88);
+  box-shadow: 0 10px 30px -10px rgba(4, 8, 20, 0.55), inset 0 -1px 0 rgba(201, 162, 75, 0.22);
+}
+
+/* Frosted dark navy panel (hero copy block, dropdowns, floating stats strip) */
+.glass-navy {
+  background: linear-gradient(
+    145deg,
+    rgba(17, 29, 58, 0.72) 0%,
+    rgba(11, 18, 36, 0.82) 100%
+  );
+  border: 1px solid rgba(226, 195, 117, 0.22);
+  box-shadow:
+    0 20px 44px -18px rgba(3, 6, 16, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(16px) saturate(145%);
+  -webkit-backdrop-filter: blur(16px) saturate(145%);
+}
+
+/* Frosted light glass filter bar (sticky on /sections and /all-products) */
+.glass-filter-bar {
+  background: rgba(247, 245, 240, 0.84);
+  border: 1px solid rgba(22, 48, 140, 0.12);
+  box-shadow:
+    0 12px 28px -14px rgba(11, 18, 36, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+}
+
+/* Frosted card footer / surface — sits outside garment photo, activates sheen on hover */
+.glass-card-surface {
+  background: rgba(255, 255, 255, 0.94);
+  transition: transform 0.35s var(--fc-ease), box-shadow 0.35s var(--fc-ease), border-color 0.35s var(--fc-ease);
+}
+.glass-card-surface:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201, 162, 75, 0.65);
+  box-shadow:
+    0 18px 36px -16px rgba(11, 18, 36, 0.18),
+    0 0 0 1px rgba(201, 162, 75, 0.22);
+}
+
+/* Glass hover footer band inside category & product cards (never covers garment) */
+.glass-footer-band {
+  background: rgba(255, 255, 255, 0.92);
+  border-top: 1px dashed rgba(201, 162, 75, 0.32);
+  transition: background-color 0.3s var(--fc-ease), border-color 0.3s var(--fc-ease);
+}
+.group:hover .glass-footer-band {
+  background: rgba(247, 245, 240, 0.86);
+  border-top-color: rgba(201, 162, 75, 0.72);
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+}
+
+/* Light glass card (action cards, feature tiles, sector cards on dark) */
+.glass-tile {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(11, 18, 36, 0.1);
+  box-shadow: 0 6px 20px -12px rgba(11, 18, 36, 0.1);
+  transition: transform 0.35s var(--fc-ease), box-shadow 0.35s var(--fc-ease), border-color 0.35s var(--fc-ease), background-color 0.35s var(--fc-ease);
+}
+
+/* Client logo wall tile — uniform frame, muted logo by default, full color on hover/tap */
+.glass-logo-tile {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(11, 18, 36, 0.1);
+  box-shadow: 0 6px 18px -12px rgba(11, 18, 36, 0.12);
+  transition: transform 0.32s var(--fc-ease), box-shadow 0.32s var(--fc-ease), border-color 0.32s var(--fc-ease);
+}
+.glass-logo-tile:hover,
+.glass-logo-tile[data-active="true"] {
+  transform: translate3d(0, -3px, 0);
+  border-color: rgba(201, 162, 75, 0.65);
+  box-shadow:
+    0 16px 30px -14px rgba(11, 18, 36, 0.18),
+    0 0 0 1px rgba(201, 162, 75, 0.2);
+}
+.glass-logo-img {
+  filter: grayscale(100%);
+  opacity: 0.72;
+  transition: filter 0.32s var(--fc-ease), opacity 0.32s var(--fc-ease), transform 0.32s var(--fc-ease);
+}
+.glass-logo-tile:hover .glass-logo-img,
+.glass-logo-tile:focus-visible .glass-logo-img,
+.glass-logo-tile[data-active="true"] .glass-logo-img {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.03);
+}
+.glass-tile:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.76);
+  border-color: rgba(201, 162, 75, 0.6);
+  box-shadow:
+    0 18px 34px -16px rgba(11, 18, 36, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+}
+
+.glass-tile-dark {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.35s var(--fc-ease), box-shadow 0.35s var(--fc-ease), border-color 0.35s var(--fc-ease), background-color 0.35s var(--fc-ease);
+}
+.glass-tile-dark:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(226, 195, 117, 0.55);
+  box-shadow:
+    0 16px 32px -14px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(226, 195, 117, 0.25);
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+}
+
+/* Legacy utility aliases kept for other pages */
 .glass {
-  background: rgba(11, 14, 20, 0.55);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  background: rgba(11, 18, 36, 0.78);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
 }
 .glass-light {
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
 }
 
-/* Subtle grain overlay for a less "flat" hero */
-.noise::before {
+/* ── Tasteful Motion (CSS transforms & opacity ONLY) ──────────────────── */
+
+@keyframes fcHeroEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fcHeroCardEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes fcCardFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes fcQuoteSheen {
+  0%,
+  65% {
+    transform: translate3d(-160%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  75% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fcQuotePulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70% {
+    transform: scale(1.07);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.07);
+    opacity: 0;
+  }
+}
+
+.fc-hero-enter {
+  opacity: 0;
+  animation: fcHeroEnter 0.65s var(--fc-ease) forwards;
+}
+
+.fc-hero-card-enter {
+  opacity: 0;
+  animation: fcHeroCardEnter 0.75s var(--fc-ease) forwards;
+}
+
+.fc-float-slow {
+  animation: fcCardFloat 6.5s ease-in-out infinite;
+}
+
+/* Soft scroll-triggered section & card reveal (transform + opacity only) */
+.fc-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.6s var(--fc-ease), transform 0.6s var(--fc-ease);
+}
+.fc-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Smooth crisp garment hover zoom (photo remains 100% sharp & uncovered) */
+.fc-photo-zoom {
+  transition: transform 0.48s var(--fc-ease);
+  will-change: transform;
+}
+.group:hover .fc-photo-zoom {
+  transform: scale(1.045);
+}
+
+/* Animated brushed-gold Quote CTA (transform + opacity sheen only) */
+.fc-quote-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(135deg, #d7b35d 0%, #c9a24b 55%, #b9913a 100%);
+  color: #0b1224;
+  box-shadow:
+    0 12px 26px -10px rgba(201, 162, 75, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48);
+  transition: transform 0.28s var(--fc-ease), box-shadow 0.28s var(--fc-ease);
+}
+.fc-quote-btn::after {
   content: "";
   position: absolute;
   inset: 0;
-  opacity: 0.05;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: fcQuoteSheen 4.8s ease-in-out infinite;
+}
+.fc-quote-btn:hover {
+  transform: translate3d(0, -2px, 0) scale(1.02);
+  box-shadow:
+    0 16px 32px -10px rgba(201, 162, 75, 0.68),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62);
+}
+.fc-quote-btn:active {
+  transform: translate3d(0, 0, 0) scale(0.98);
 }
 
-/* thin, brand-tinted scrollbar */
+/* Subtle gold pulse halo for floating quote CTA */
+.fc-quote-float::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 9999px;
+  border: 2px solid rgba(201, 162, 75, 0.65);
+  pointer-events: none;
+  animation: fcQuotePulseRing 3.2s ease-out infinite;
+}
+
+/* Directional arrow glide (respects RTL & LTR) */
+.fc-arrow {
+  display: inline-block;
+  transition: transform 0.28s var(--fc-ease);
+}
+.group:hover .fc-arrow,
+.fc-quote-btn:hover .fc-arrow {
+  transform: translate3d(4px, 0, 0);
+}
+[dir="rtl"] .group:hover .fc-arrow,
+[dir="rtl"] .fc-quote-btn:hover .fc-arrow {
+  transform: translate3d(-4px, 0, 0);
+}
+
+/* Thin brand-tinted scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #f7f6f2;
+  background: #f7f5f0;
 }
 ::-webkit-scrollbar-thumb {
   background: #16308c;
   border-radius: 999px;
 }
 
-/* Respect reduced motion */
+:focus-visible {
+  outline: 2px solid #c9a24b;
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #16308c;
+  color: #fff;
+}
+
+/* ── Mobile performance: strictly limit backdrop-blur on smaller screens ─ */
+@media (max-width: 768px) {
+  .glass-header {
+    background: rgba(11, 18, 36, 0.94);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .glass-navy {
+    background: rgba(13, 22, 45, 0.92);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .glass-filter-bar {
+    background: rgba(247, 245, 240, 0.96);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+  .glass,
+  .glass-light,
+  .glass-tile:hover,
+  .glass-tile-dark:hover,
+  .group:hover .glass-footer-band,
+  .backdrop-blur-sm {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .glass {
+    background: rgba(11, 18, 36, 0.95);
+  }
+  .glass-light {
+    background: rgba(255, 255, 255, 0.96);
+  }
+  .blur-\[120px\],
+  .blur-\[140px\] {
+    display: none !important;
+  }
+}
+
+/* ── Accessibility: strictly respect prefers-reduced-motion ───────────── */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -101,25 +472,18 @@ body {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-:focus-visible {
-  outline: 2px solid #d62828;
-  outline-offset: 3px;
-}
-
-::selection {
-  background: #16308c;
-  color: #fff;
-}
-
-/* أداء: الموبايل والأجهزة الضعيفة — نشيل البقع المبهّرة الكبيرة والـ blur الخلفي */
-@media (max-width: 1024px) {
-  .blur-\[120px\],
-  .blur-\[140px\] {
+  .fc-hero-enter,
+  .fc-hero-card-enter,
+  .fc-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .fc-quote-btn::after,
+  .fc-quote-float::before {
     display: none !important;
   }
-  .glass { background: rgba(11, 14, 20, 0.92); backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .glass-light { background: rgba(255, 255, 255, 0.96); backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .backdrop-blur-sm { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .fc-float-slow {
+    animation: none !important;
+  }
 }

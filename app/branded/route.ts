@@ -1,20 +1,15 @@
 import { NextRequest } from "next/server";
 import sharp from "sharp";
-import { categories } from "@/lib/categories";
 
 // نفس الصورة بس بلوجو فرست كلاس في الركن — بنستخدمها لصور فيسبوك وإنستجرام اللي
 // الوكيل (AGENT_SETUP.md) بينشرها. الصورة الأصلية بتتسحب من GitHub (متاحة فوراً
 // بعد الرفع قبل ما الموقع يخلّص نشر)، واللوجو من الموقع نفسه.
-// مسموح بس: products/{قسم}/{رقم}.jpg و ai/{اسم}.jpg — مفيش أي مسار تاني.
+// مسموح بس: studio/ و studio-enhanced/ و ai/ و incoming/ (ملفات jpg) — مفيش أي مسار تاني.
 export const runtime = "nodejs";
 
 const RAW = "https://raw.githubusercontent.com/m2o2a/first-class-uniform-catalog/main/public/";
-const sections = new Set(categories.map((c) => c.slug));
-
 function allowed(p: string) {
-  const prod = /^products\/([a-z-]+)\/\d+\.jpg$/.exec(p);
-  if (prod) return sections.has(prod[1]);
-  return /^ai\/[A-Za-z0-9_-]+\.jpg$/.test(p);
+  return /^(studio|studio-enhanced|ai|incoming)\/[A-Za-z0-9._-]+\.jpg$/.test(p) && !p.includes("..");
 }
 
 export async function GET(req: NextRequest) {

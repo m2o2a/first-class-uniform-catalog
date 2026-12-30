@@ -224,51 +224,15 @@
     },
     {
       "parameters": {
-        "method": "GET",
-        "url": "=https://api.github.com/repos/{{ $('الإعدادات').first().json.REPO }}/contents/public/products/{{ $('اختيار أول صف موافَق عليه').first().json.section }}?ref=main",
-        "options": {},
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "=Bearer {{ $('الإعدادات').first().json.GITHUB_TOKEN }}"
-            },
-            {
-              "name": "Accept",
-              "value": "application/vnd.github+json"
-            },
-            {
-              "name": "User-Agent",
-              "value": "first-class-agent"
-            },
-            {
-              "name": "X-GitHub-Api-Version",
-              "value": "2022-11-28"
-            }
-          ]
-        }
-      },
-      "id": "قايمةصورالقسمعلىجيتهاب",
-      "name": "قايمة صور القسم على جيتهاب",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [
-        1980,
-        300
-      ]
-    },
-    {
-      "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "const p = $('اختيار أول صف موافَق عليه').first().json;\nconst list = Array.isArray($input.first().json) ? $input.first().json : $input.all().map(i => i.json);\nlet max = 0;\nfor (const f of list) { const m = /^(\\d+)\\.jpg$/.exec(f.name || ''); if (m) max = Math.max(max, +m[1]); }\nconst n = max + 1;\nconst path = `public/products/${p.section}/${n}.jpg`;\nreturn [{ json: { path, n, b64: $('تحويل الصورة').first().json.b64 } }];"
+        "jsCode": "const p = $('اختيار أول صف موافَق عليه').first().json;\nconst stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12);\nconst path = `public/incoming/${p.section}-${stamp}.jpg`;\nreturn [{ json: { path, b64: $('تحويل الصورة').first().json.b64 } }];"
       },
       "id": "حسابرقمالصورةالجديد",
       "name": "حساب رقم الصورة الجديد",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2200,
+        1980,
         300
       ]
     },
@@ -307,7 +271,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2420,
+        2200,
         300
       ]
     },
@@ -321,7 +285,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2640,
+        2420,
         300
       ]
     },
@@ -354,7 +318,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2860,
+        2640,
         300
       ]
     },
@@ -387,7 +351,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        3080,
+        2860,
         300
       ]
     },
@@ -420,7 +384,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3300,
+        3080,
         300
       ]
     },
@@ -434,7 +398,7 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        3520,
+        3300,
         300
       ]
     },
@@ -463,7 +427,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        3740,
+        3520,
         300
       ]
     },
@@ -477,7 +441,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3960,
+        3740,
         300
       ]
     },
@@ -497,7 +461,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        4180,
+        3960,
         300
       ]
     }
@@ -588,17 +552,6 @@
       ]
     },
     "تحويل الصورة": {
-      "main": [
-        [
-          {
-            "node": "قايمة صور القسم على جيتهاب",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "قايمة صور القسم على جيتهاب": {
       "main": [
         [
           {

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLang } from "@/lib/lang-context";
 import { whatsappLink } from "@/lib/contact";
+import { trackMetaLead } from "@/lib/meta-pixel";
 
 type Fabric = { id: string; name_ar: string; name_en: string; raw_material_price: number; unit_price: number; notes_ar?: string };
 type PricedOption = { id: string; name_ar: string; price: number };
@@ -102,6 +103,7 @@ export default function QuoteCalculator({ productName }: { productName?: string 
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || "failed");
       setResult(data.quote);
+      trackMetaLead();
     } catch {
       setError(lang === "ar" ? "حصل خطأ، حاول تاني" : "Something went wrong, try again");
     } finally {

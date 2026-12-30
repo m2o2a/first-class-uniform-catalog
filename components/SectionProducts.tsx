@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLang } from "@/lib/lang-context";
 import { productsInSection } from "@/lib/products";
+import Reveal from "@/components/Reveal";
 
 export default function SectionProducts({ section }: { section: string }) {
   const { lang } = useLang();
@@ -10,15 +11,36 @@ export default function SectionProducts({ section }: { section: string }) {
   const list = productsInSection(section);
   if (!list.length) return null;
   return (
-    <section className="mx-auto max-w-7xl px-5 sm:px-8 py-10">
-      <h2 className="text-xl font-black text-ink mb-4">{ar ? "🧵 منتجاتنا في القسم ده" : "🧵 Our products in this category"}</h2>
+    <section className="mx-auto max-w-7xl px-5 sm:px-8 py-12">
+      <div className="flex items-center justify-between mb-6 pb-3 border-b border-dashed border-gold/45">
+        <h2 className="text-xl font-display font-bold text-ink">
+          {ar ? "منتجاتنا في القسم ده" : "Our products in this category"}
+        </h2>
+        <span className="text-xs font-bold text-steel">
+          {ar ? `${list.length} منتج` : `${list.length} products`}
+        </span>
+      </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {list.map((p) => (
-          <Link key={p.slug} href={`/product/${p.slug}`} className="block rounded-2xl border border-line bg-white p-5 hover:border-royal hover:shadow-lg transition">
-            <p className="font-black text-ink text-lg">{ar ? p.ar : p.en}</p>
-            <p className="text-steel text-sm mt-2 line-clamp-3">{ar ? p.descAr : p.descEn}</p>
-            <p className="text-royal text-sm font-bold mt-3">{ar ? "التفاصيل والمقاسات ←" : "Details & sizes →"}</p>
-          </Link>
+        {list.map((p, i) => (
+          <Reveal key={p.slug} delayMs={i * 55}>
+            <Link
+              href={`/product/${p.slug}`}
+              className="group glass-tile flex flex-col justify-between h-full rounded-2xl p-5"
+            >
+              <div>
+                <p className="font-display font-bold text-ink text-lg group-hover:text-royal transition-colors">
+                  {ar ? p.ar : p.en}
+                </p>
+                <p className="text-steel text-sm mt-2 leading-6 line-clamp-3">
+                  {ar ? p.descAr : p.descEn}
+                </p>
+              </div>
+              <p className="inline-flex items-center gap-1.5 text-royal text-sm font-bold mt-4 pt-3 border-t border-dashed border-gold/35">
+                <span>{ar ? "التفاصيل والمقاسات" : "Details & sizes"}</span>
+                <span aria-hidden className="fc-arrow text-gold">{ar ? "←" : "→"}</span>
+              </p>
+            </Link>
+          </Reveal>
         ))}
       </div>
     </section>
