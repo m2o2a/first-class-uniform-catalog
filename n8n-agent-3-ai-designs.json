@@ -1,0 +1,767 @@
+{
+  "name": "فرست كلاس - وكيل الصور 3: تصميمات AI (مراجعة ثم نشر)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "weeksInterval": 1,
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 10
+            }
+          ]
+        }
+      },
+      "id": "كلأسبوع",
+      "name": "كل أسبوع",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a0",
+              "name": "ANTHROPIC_KEY",
+              "value": "ضع_هنا_مفتاح_Anthropic",
+              "type": "string"
+            },
+            {
+              "id": "a1",
+              "name": "OPENAI_KEY",
+              "value": "ضع_هنا_مفتاح_OpenAI",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "GITHUB_TOKEN",
+              "value": "ضع_هنا_توكن_جيتهاب",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "SHEET_ID",
+              "value": "ضع_هنا_ID_الشيت",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "REPO",
+              "value": "m2o2a/first-class-uniform-catalog",
+              "type": "string"
+            },
+            {
+              "id": "a5",
+              "name": "IDEAS",
+              "value": "2",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "الإعدادات",
+      "name": "الإعدادات",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.anthropic.com/v1/messages",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-api-key",
+              "value": "={{ $('الإعدادات').first().json.ANTHROPIC_KEY }}"
+            },
+            {
+              "name": "anthropic-version",
+              "value": "2023-06-01"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'claude-sonnet-5-5', max_tokens: 1500, messages: [{ role: 'user', content: \"أنت مصمم سوشيال ميديا لمصنع يونيفورم مصري (فرست كلاس). اقترح {n} أفكار تصميمات توضيحية لبوستات هذا الأسبوع.\\nكل فكرة JSON فيه: section (slug من القايمة)، prompt_en (برومبت إنجليزي لمولّد صور: تصميم/ملصق/مشهد تعبيري لعمل فريق بيونيفورم موحّد في قطاع القسم، إضاءة نظيفة، ألوان هادية، من غير أي كتابة ولا لوجو ولا أسماء شركات داخل الصورة)، caption_ar (بوست قصير بالمصري سطرين، مفيهوش وعود أو أسعار أو خامات).\\nممنوع أي صورة تتقدّم على إنها منتج حقيقي للمصنع. رد بـ JSON array فقط.\\nالأقسام:\\n- security: يونيفورم الأمن\\n- medical: يونيفورم طبي\\n- doctors: يونيفورم أطباء\\n- nursing: يونيفورم تمريض\\n- restaurant: يونيفورم مطاعم\\n- cafe: يونيفورم كافيهات\\n- hotel: يونيفورم فنادق\\n- corporate: يونيفورم شركات\\n- factory: يونيفورم مصانع\\n- construction: يونيفورم مقاولات\\n- petroleum: يونيفورم بترول\\n- cleaning: يونيفورم نظافة\\n- school: يونيفورم مدارس\\n- chef: ملابس شيف\\n- hi-vis: سترات عالية الوضوح\\n- safety: ملابس السلامة\\n- coveralls: أفرول\\n- polo: بولو شيرت\\n- tshirts: تي شيرت\\n- jackets: جاكيتات\\n- pants: بنطلونات\\n- shirts: قمصان\\n- bib-apron: مرايل\\n- waist-apron: ايبرون\\n- custom: يونيفورم حسب الطلب\\n- accessories: إكسسوارات\".replace('{n}', $('الإعدادات').first().json.IDEAS) }] }) }}"
+      },
+      "id": "Claudeيقترحالأفكار",
+      "name": "Claude يقترح الأفكار",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const valid = [\"security\", \"medical\", \"doctors\", \"nursing\", \"restaurant\", \"cafe\", \"hotel\", \"corporate\", \"factory\", \"construction\", \"petroleum\", \"cleaning\", \"school\", \"chef\", \"hi-vis\", \"safety\", \"coveralls\", \"polo\", \"tshirts\", \"jackets\", \"pants\", \"shirts\", \"bib-apron\", \"waist-apron\", \"custom\", \"accessories\"];\nlet arr = [];\ntry { arr = JSON.parse(($input.first().json.content[0].text.match(/\\[[\\s\\S]*\\]/) || ['[]'])[0]); } catch (e) { arr = []; }\nreturn arr.filter(a => a && a.prompt_en && valid.includes(a.section)).slice(0, 3).map(a => ({ json: { section: a.section, prompt: a.prompt_en, caption: a.caption_ar || '' } }));"
+      },
+      "id": "تقسيمالأفكار",
+      "name": "تقسيم الأفكار",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/images/generations",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('الإعدادات').first().json.OPENAI_KEY }}"
+            },
+            {
+              "name": "content-type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'gpt-image-1', prompt: $json.prompt, size: '1024x1024', n: 1, quality: 'medium', output_format: 'jpeg' }) }}"
+      },
+      "id": "OpenAIيولدالصورة",
+      "name": "OpenAI يولّد الصورة",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const src = $('تقسيم الأفكار').item.json;\nconst id = 'ai-' + new Date().toISOString().slice(0, 10) + '-' + Math.random().toString(36).slice(2, 7);\nreturn { json: { id, path: `public/ai/${id}.jpg`, b64: $json.data[0].b64_json, section: src.section, caption: src.caption } };"
+      },
+      "id": "تجهيزالملف",
+      "name": "تجهيز الملف",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://api.github.com/repos/{{ $('الإعدادات').first().json.REPO }}/contents/{{ $json.path }}",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('الإعدادات').first().json.GITHUB_TOKEN }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "first-class-agent"
+            },
+            {
+              "name": "X-GitHub-Api-Version",
+              "value": "2022-11-28"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: 'Add AI design (pending review): ' + $json.path, content: $json.b64, branch: 'main' }) }}"
+      },
+      "id": "رفعالتصميمعلىجيتهاب",
+      "name": "رفع التصميم على جيتهاب",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $('الإعدادات').first().json.SHEET_ID }}/values/AI!A:H:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS",
+        "options": {},
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ values: [[new Date().toISOString(), $('تجهيز الملف').item.json.path, 'https://raw.githubusercontent.com/' + $('الإعدادات').first().json.REPO + '/main/' + $('تجهيز الملف').item.json.path, $('تجهيز الملف').item.json.section, $('تجهيز الملف').item.json.caption, 'pending', '', '']] }) }}"
+      },
+      "id": "إضافةفيشيتAI",
+      "name": "إضافة في شيت AI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 30
+            }
+          ]
+        }
+      },
+      "id": "كل30دقيقة",
+      "name": "كل 30 دقيقة ",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        450
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a0",
+              "name": "FB_PAGE_ID",
+              "value": "ضع_هنا_رقم_الصفحة",
+              "type": "string"
+            },
+            {
+              "id": "a1",
+              "name": "FB_PAGE_TOKEN",
+              "value": "ضع_هنا_توكن_الصفحة",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "IG_USER_ID",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "SHEET_ID",
+              "value": "ضع_هنا_ID_الشيت",
+              "type": "string"
+            },
+            {
+              "id": "a4",
+              "name": "SITE",
+              "value": "https://first-class-uniform-catalog.vercel.app",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "الإعدادات",
+      "name": "إعدادات النشر",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        450
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $('إعدادات النشر').first().json.SHEET_ID }}/values/AI!A:H",
+        "options": {},
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api"
+      },
+      "id": "قراءةشيتAI",
+      "name": "قراءة شيت AI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        450
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const rows = ($input.first().json.values || []);\nfor (let i = 1; i < rows.length; i++) {\n  const r = rows[i];\n  if ((r[5] || '').trim() === 'approved' && /^public\\/ai\\/[A-Za-z0-9_-]+\\.jpg$/.test(r[1] || '')) {\n    return [{ json: { rowNum: i + 1, path: r[1], caption: r[4] || '' } }];\n  }\n}\nreturn [];"
+      },
+      "id": "اختيارأولتصميمموافقعليه",
+      "name": "اختيار أول تصميم موافَق عليه",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        450
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $('إعدادات النشر').first().json.SHEET_ID }}/values/AI!F{{ $json.rowNum }}?valueInputOption=RAW",
+        "options": {},
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ values: [[\"publishing\"]] }) }}"
+      },
+      "id": "تعليمجاريالنشر",
+      "name": "تعليم: جاري النشر",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        450
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const p = $('اختيار أول تصميم موافَق عليه').first().json;\nconst cfg = $('إعدادات النشر').first().json;\nreturn [{ json: { imageUrl: `${cfg.SITE}/branded?p=${encodeURIComponent(p.path.replace('public/', ''))}`,\n  caption: p.caption + '\\n\\n✨ تصميم توضيحي بالذكاء الاصطناعي — مش صورة منتج حقيقي.\\n📲 اطلب عرض سعر: https://wa.me/201092218301' } }];"
+      },
+      "id": "روابطالنشر",
+      "name": "روابط النشر ",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        450
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('إعدادات النشر').first().json.FB_PAGE_ID }}/photos",
+        "options": {},
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{ $json.imageUrl }}"
+            },
+            {
+              "name": "caption",
+              "value": "={{ $json.caption }}"
+            },
+            {
+              "name": "access_token",
+              "value": "={{ $('إعدادات النشر').first().json.FB_PAGE_TOKEN }}"
+            }
+          ]
+        }
+      },
+      "id": "نشرالتصميمعلىفيسبوك",
+      "name": "نشر التصميم على فيسبوك",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        450
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c3",
+              "leftValue": "={{ $('إعدادات النشر').first().json.IG_USER_ID }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "انستجراممتفعل",
+      "name": "انستجرام متفعّل؟ ",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        450
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('إعدادات النشر').first().json.IG_USER_ID }}/media",
+        "options": {},
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "image_url",
+              "value": "={{ $('روابط النشر ').first().json.imageUrl }}"
+            },
+            {
+              "name": "caption",
+              "value": "={{ $('روابط النشر ').first().json.caption }}"
+            },
+            {
+              "name": "access_token",
+              "value": "={{ $('إعدادات النشر').first().json.FB_PAGE_TOKEN }}"
+            }
+          ]
+        }
+      },
+      "id": "انستجرامتجهيزالتصميم",
+      "name": "انستجرام: تجهيز التصميم",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1760,
+        450
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 15,
+        "unit": "seconds"
+      },
+      "id": "استنى15ثانية",
+      "name": "استنى 15 ثانية ",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1980,
+        450
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v21.0/{{ $('إعدادات النشر').first().json.IG_USER_ID }}/media_publish",
+        "options": {},
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "creation_id",
+              "value": "={{ $('انستجرام: تجهيز التصميم').first().json.id }}"
+            },
+            {
+              "name": "access_token",
+              "value": "={{ $('إعدادات النشر').first().json.FB_PAGE_TOKEN }}"
+            }
+          ]
+        }
+      },
+      "id": "نشرالتصميمعلىانستجرام",
+      "name": "نشر التصميم على انستجرام",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2200,
+        450
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const p = $('اختيار أول تصميم موافَق عليه').first().json;\nconst fb = $('نشر التصميم على فيسبوك').first().json;\nlet igId = '';\ntry { igId = $('نشر التصميم على انستجرام').first().json.id || ''; } catch (e) {}\nreturn [{ json: { rowNum: p.rowNum, values: [['published', fb.post_id ? 'https://facebook.com/' + fb.post_id : (fb.id || ''), igId]] } }];"
+      },
+      "id": "بناءالنتيجة",
+      "name": "بناء النتيجة ",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2420,
+        450
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://sheets.googleapis.com/v4/spreadsheets/{{ $('إعدادات النشر').first().json.SHEET_ID }}/values/AI!F{{ $json.rowNum }}:H{{ $json.rowNum }}?valueInputOption=RAW",
+        "options": {},
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleSheetsOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ values: $json.values }) }}"
+      },
+      "id": "تعليمتمنشرالتصميم",
+      "name": "تعليم: تم نشر التصميم",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2640,
+        450
+      ]
+    }
+  ],
+  "connections": {
+    "كل أسبوع": {
+      "main": [
+        [
+          {
+            "node": "الإعدادات",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "الإعدادات": {
+      "main": [
+        [
+          {
+            "node": "Claude يقترح الأفكار",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claude يقترح الأفكار": {
+      "main": [
+        [
+          {
+            "node": "تقسيم الأفكار",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تقسيم الأفكار": {
+      "main": [
+        [
+          {
+            "node": "OpenAI يولّد الصورة",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI يولّد الصورة": {
+      "main": [
+        [
+          {
+            "node": "تجهيز الملف",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تجهيز الملف": {
+      "main": [
+        [
+          {
+            "node": "رفع التصميم على جيتهاب",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "رفع التصميم على جيتهاب": {
+      "main": [
+        [
+          {
+            "node": "إضافة في شيت AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "كل 30 دقيقة ": {
+      "main": [
+        [
+          {
+            "node": "إعدادات النشر",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "إعدادات النشر": {
+      "main": [
+        [
+          {
+            "node": "قراءة شيت AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "قراءة شيت AI": {
+      "main": [
+        [
+          {
+            "node": "اختيار أول تصميم موافَق عليه",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "اختيار أول تصميم موافَق عليه": {
+      "main": [
+        [
+          {
+            "node": "تعليم: جاري النشر",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "تعليم: جاري النشر": {
+      "main": [
+        [
+          {
+            "node": "روابط النشر ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "روابط النشر ": {
+      "main": [
+        [
+          {
+            "node": "نشر التصميم على فيسبوك",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نشر التصميم على فيسبوك": {
+      "main": [
+        [
+          {
+            "node": "انستجرام متفعّل؟ ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "انستجرام متفعّل؟ ": {
+      "main": [
+        [
+          {
+            "node": "انستجرام: تجهيز التصميم",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "بناء النتيجة ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "انستجرام: تجهيز التصميم": {
+      "main": [
+        [
+          {
+            "node": "استنى 15 ثانية ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "استنى 15 ثانية ": {
+      "main": [
+        [
+          {
+            "node": "نشر التصميم على انستجرام",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "نشر التصميم على انستجرام": {
+      "main": [
+        [
+          {
+            "node": "بناء النتيجة ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "بناء النتيجة ": {
+      "main": [
+        [
+          {
+            "node": "تعليم: تم نشر التصميم",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

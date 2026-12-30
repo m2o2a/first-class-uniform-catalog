@@ -11,8 +11,8 @@ import WhatsAppFloat from "@/components/WhatsAppFloat";
 import QuoteFloatButton from "@/components/QuoteFloatButton";
 import MetaPixel from "@/components/MetaPixel";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
-import { SITE } from "@/lib/site";
-import { phones, landline, mapsLink, whatsappLink } from "@/lib/contact";
+import { SITE, instagramUrl } from "@/lib/site";
+import { phones, landline, mapsLink, whatsappLink, facebookUrl } from "@/lib/contact";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -66,6 +66,8 @@ export const metadata: Metadata = {
   verification: { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION }
 };
 
+const sameAsLinks = [facebookUrl, instagramUrl].filter((u): u is string => !!u);
+
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
@@ -80,6 +82,7 @@ const localBusinessJsonLd = {
   foundingDate: "2009",
   telephone: `+2${phones[0]}`,
   hasMap: mapsLink,
+  ...(sameAsLinks.length ? { sameAs: sameAsLinks } : {}),
   address: {
     "@type": "PostalAddress",
     addressLocality: "شبرا الخيمة",

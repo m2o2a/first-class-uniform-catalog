@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLang } from "@/lib/lang-context";
 import { phones, landline, telLink, whatsappLink, mapsLink, facebookUrl } from "@/lib/contact";
+import { instagramUrl } from "@/lib/site";
 import { isMetaPixelEnabled } from "@/lib/meta-pixel";
 
 export default function Footer() {
@@ -95,6 +96,17 @@ export default function Footer() {
                 <path d="M13.5 21v-8.2h2.75l.41-3.2H13.5V7.55c0-.93.26-1.56 1.59-1.56h1.7V3.13c-.3-.04-1.31-.13-2.49-.13-2.46 0-4.15 1.5-4.15 4.26v2.34H7.36v3.2h2.79V21h3.35z" />
               </svg>
               <span>{lang === "ar" ? "صفحتنا على فيسبوك" : "Facebook page"}</span>
+            </a>
+          )}
+          {instagramUrl && (
+            <a
+              href={instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2.5 flex items-center gap-2 text-sm text-mist hover:text-goldLight transition-colors"
+            >
+              <span aria-hidden>📷</span>
+              <span>{lang === "ar" ? "حسابنا على إنستجرام" : "Instagram"}</span>
             </a>
           )}
         </div>
